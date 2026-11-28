@@ -337,8 +337,8 @@ func _begin_withdrawal() -> void:
 	var lone_covers := true
 	for sq in squads:
 		var act: Array = sq.active_members()
-		if act.is_empty():
-			continue
+		if act.is_empty() or counter_squads.has(sq):
+			continue   # a counterattack sent at the lost position goes on
 		sq.throw_smoke()
 		var cover = null
 		var pick: bool = act.size() >= 2
@@ -702,7 +702,19 @@ func _update_counter(delta: float) -> void:
 	_counter_t = 40.0
 	var obj := Vector3(def.objective_rect.get_center().x, 0, def.objective_rect.get_center().y)
 	for sq in counter_squads:
-		if not is_instance_valid(sq) or sq.active_count() < 2 or sq.order == "assault" or sq.order == "escape":
+		if not is_instance_valid(sq) or sq.order == "escape":
+			continue
+		# a counterattack beaten down to a man or two falls back (it would
+		# otherwise sit somewhere in the position for ever, holding up the end)
+		var act: int = sq.active_count()
+		if act > 0 and act <= 2 and float(act) / maxf(1.0, sq.members.size()) <= 0.34:
+			sq.order = "escape"
+			for m in sq.active_members():
+				_withdraw(m)
+			if "--verbose" in OS.get_cmdline_user_args() or "--aitest=hold" in OS.get_cmdline_user_args():
+				print("[HOLD] t=%d %s beaten: %d men fall back" % [int(W.time), sq.short, act])
+			continue
+		if act < 2 or sq.order == "assault":
 			continue
 		var c: Vector3 = sq.center()
 		if def.objective_rect.grow(6.0).has_point(Vector2(c.x, c.z)):

@@ -338,7 +338,12 @@ func mission_available(id: String) -> bool:
 	return map_path(id) != ""
 
 
+var diff_force := ""   # tests: this difficulty, the player's setting untouched
+
+
 func difficulty() -> String:
+	if diff_force != "":
+		return diff_force
 	if mode == "campaign" and campaign.active:
 		return campaign.difficulty
 	return String(settings.get("difficulty", "normal"))

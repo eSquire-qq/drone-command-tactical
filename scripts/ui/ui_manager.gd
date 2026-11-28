@@ -65,8 +65,13 @@ func begin() -> void:
 			return
 	for a in args:
 		if a.begins_with("--aitest="):
-			# controlled AI scenario: normal enemy, no scripted training
+			# controlled AI scenario: normal enemy, no scripted training; the
+			# normal difficulty, whatever the player has set (repeatable)
 			def.diff_override = {}
+			Game.diff_force = "normal"   # not the player's saved setting
+			for a2 in args:
+				if a2.begins_with("--difficulty="):
+					Game.diff_force = a2.substr(13)
 			if a == "--aitest=hold" or a == "--aitest=destroy":
 				# the map's own task (capture and hold) with a full company
 				Game.loadout = {"bmp2": 1, "m113": 1, "rifle_squad": 2, "assault_group": 1, "medevac": 1, "mortar": 2, "fpv": 3, "smoke": 2}
