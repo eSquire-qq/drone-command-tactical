@@ -23,7 +23,7 @@ func _ready() -> void:
 	Engine.time_scale = 2.0
 
 
-const TRAINING_ONLY := ["trench_fire", "blast", "grenades", "assault", "building", "controls", "field", "fire", "intel"]
+const TRAINING_ONLY := ["firestate", "trench_fire", "blast", "grenades", "assault", "building", "controls", "field", "fire", "intel"]
 
 
 func _team(name: String):
@@ -96,6 +96,8 @@ func _process(_d: float) -> void:
 			_destroy_test(t)
 		"vision":
 			_vision(t)
+		"firestate":
+			_firestate(t)
 
 
 func _setup() -> void:
@@ -1928,3 +1930,49 @@ func _vision(t: float) -> void:
 			print("[AITEST] SHOT ", pth)
 		print("[AITEST] RESULT vision: ok")
 		get_tree().quit()
+
+
+# ------------------------------------------------------------------ fire state (F2)
+## An unseen enemy fires at our man: the direction is remembered, the shooter
+## is not known; once revealed, the same fire marks him known. A picture with
+## the squad selected.
+func _firestate(t: float) -> void:
+	var sq = W.mission.friendly_squads[0]
+	var post = _team("Пост")
+	if stage == 0 and t > 3.0:
+		stage = 1
+		if W.ew:
+			W.ew.immune = true
+		var u = sq.active_members()[0]
+		var e = post.members[0]
+		for i in 4:
+			W.combat.fire(e, u, e.weapon)
+		var want: Vector3 = e.global_position - u.global_position
+		var got: Vector3 = u.fire_from - u.global_position
+		var ang := rad_to_deg(Vector2(want.x, want.z).angle_to(Vector2(got.x, got.z)))
+		print("[AITEST] FIRE unseen shooter: noted %.1f s ago, direction off by %.0f°, known=%s" % [W.time - u.fire_from_t, absf(ang), u.fire_from_known])
+		_ct_ok = u.fire_from_t > W.time - 1.0 and absf(ang) < 10.0 and not u.fire_from_known
+		W.command.reveal(e, 10.0, "test")
+		W.combat.fire(e, u, e.weapon)
+		print("[AITEST] FIRE after the shooter is revealed: known=%s" % u.fire_from_known)
+		_ct_ok = _ct_ok and u.fire_from_known
+		# the rest of the squad hears rounds cracking past too
+		var noted := 0
+		for m in sq.active_members():
+			if m.fire_from_t > W.time - 1.0:
+				noted += 1
+		print("[AITEST] FIRE men of the squad with a noted direction: %d of %d" % [noted, sq.active_count()])
+		W.command.select_object(sq)
+		W.cam.teleport_view(u.global_position, 45.0, 55.0, 0.0)
+		_rs_t = t
+	elif stage == 1 and t - _rs_t > 1.0:
+		stage = 2
+		if DisplayServer.get_name() != "headless":
+			var pth := ProjectSettings.globalize_path("user://firestate.png")
+			get_viewport().get_texture().get_image().save_png(pth)
+			print("[AITEST] SHOT ", pth)
+		print("[AITEST] RESULT firestate: %s" % ("ok" if _ct_ok else "FAIL"))
+		get_tree().quit()
+
+
+var _ct_ok := false

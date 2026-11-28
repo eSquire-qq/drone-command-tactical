@@ -359,15 +359,15 @@ msgstr "Drone: enemy jammer spotted — it can be hit with an FPV drone"
 msgid "Дрон: виявлено %s"
 msgstr "Drone: spotted %s"
 
-#: scripts/combat/combat_system.gd:387
+#: scripts/combat/combat_system.gd:391
 msgid "Противник веде мінометний вогонь"
 msgstr "The enemy is firing mortars"
 
-#: scripts/combat/combat_system.gd:461
+#: scripts/combat/combat_system.gd:465
 msgid "FPV-дрон у повітрі, підліт ~%d с"
 msgstr "FPV drone airborne, ~%d s to target"
 
-#: scripts/combat/combat_system.gd:483
+#: scripts/combat/combat_system.gd:487
 msgid "УВАГА! Пуск ПТУР по %s!"
 msgstr "WARNING! ATGM launch at %s!"
 
@@ -2271,15 +2271,19 @@ msgstr "calm"
 msgid "%s, %.1f м/с"
 msgstr "%s, %.1f m/s"
 
-#: scripts/mission/battlefield.gd:105
+#: scripts/mission/battlefield.gd:77
+msgid " м/с"
+msgstr " m/s"
+
+#: scripts/mission/battlefield.gd:116
 msgid "Зруйновано укриття: %s"
 msgstr "Cover destroyed: %s"
 
-#: scripts/mission/battlefield.gd:115
+#: scripts/mission/battlefield.gd:126
 msgid "укриття зруйновано, змінюємо позицію."
 msgstr "cover destroyed, changing position."
 
-#: scripts/mission/battlefield.gd:115
+#: scripts/mission/battlefield.gd:126
 msgid "укриття пошкоджено."
 msgstr "cover damaged."
 
@@ -3135,255 +3139,307 @@ msgstr "+%d WOUNDED"
 msgid "ЗНИЩЕНО"
 msgstr "DESTROYED"
 
-#: scripts/ui/hud.gd:652
+#: scripts/ui/hud.gd:637
+msgid "немає видимості"
+msgstr "no line of sight"
+
+#: scripts/ui/hud.gd:637
+msgid "не бачить"
+msgstr "no sight"
+
+#: scripts/ui/hud.gd:637
+msgid "ціль не виявлена"
+msgstr "no target spotted"
+
+#: scripts/ui/hud.gd:637
+msgid "нема цілі"
+msgstr "no target"
+
+#: scripts/ui/hud.gd:638
+msgid "перезаряджає"
+msgstr "reloading"
+
+#: scripts/ui/hud.gd:638
+msgid "перезаряд."
+msgstr "reloading"
+
+#: scripts/ui/hud.gd:638
+msgid "притиснут."
+msgstr "pinned"
+
+#: scripts/ui/hud.gd:638
+msgid "немає набоїв"
+msgstr "out of ammo"
+
+#: scripts/ui/hud.gd:638
+msgid "без набоїв"
+msgstr "no ammo"
+
+#: scripts/ui/hud.gd:639
+msgid "береже набої"
+msgstr "saving ammo"
+
+#: scripts/ui/hud.gd:639
+msgid "береже БК"
+msgstr "saving ammo"
+
+#: scripts/ui/hud.gd:639
+msgid "рухається"
+msgstr "moving"
+
+#: scripts/ui/hud.gd:639
+msgid "у русі"
+msgstr "moving"
+
+#: scripts/ui/hud.gd:660
 msgid "[color=#%s]Гранати[/color] %s"
 msgstr "[color=#%s]Grenades[/color] %s"
 
-#: scripts/ui/hud.gd:654
+#: scripts/ui/hud.gd:662
 msgid "[color=#%s]ВОГ[/color] %s"
 msgstr "[color=#%s]40mm[/color] %s"
 
-#: scripts/ui/hud.gd:655
+#: scripts/ui/hud.gd:663
 msgid "[color=#%s]РПГ[/color] %d"
 msgstr "[color=#%s]RPG[/color] %d"
 
-#: scripts/ui/hud.gd:656
+#: scripts/ui/hud.gd:664
 msgid "[color=#%s]Дим[/color] %d"
 msgstr "[color=#%s]Smoke[/color] %d"
 
-#: scripts/ui/hud.gd:688
+#: scripts/ui/hud.gd:696
 msgid "▲ під вогнем"
 msgstr "▲ under fire"
 
-#: scripts/ui/hud.gd:688
+#: scripts/ui/hud.gd:696
 msgid "▲▲ притиснутий"
 msgstr "▲▲ pinned"
 
-#: scripts/ui/hud.gd:695
+#: scripts/ui/hud.gd:703
 msgid "[color=#%s]ЗДОР.[/color]"
 msgstr "[color=#%s]FIT[/color]"
 
-#: scripts/ui/hud.gd:697
+#: scripts/ui/hud.gd:705
 msgid "[color=#%s]ПОРАН.[/color]"
 msgstr "[color=#%s]WOUNDED[/color]"
 
-#: scripts/ui/hud.gd:699
+#: scripts/ui/hud.gd:707
 msgid "[color=#%s]НЕДІЄЗД. %s[/color]"
 msgstr "[color=#%s]DOWN %s[/color]"
 
-#: scripts/ui/hud.gd:700
+#: scripts/ui/hud.gd:708
 msgid "[color=#888888]ЗАГИН.[/color]"
 msgstr "[color=#888888]KIA[/color]"
 
-#: scripts/ui/hud.gd:709
+#: scripts/ui/hud.gd:717
 msgid "[b]ПОРАНЕНИЙ[/b]\n%s (%s)\nСтан: %s\n"
 msgstr "[b]WOUNDED[/b]\n%s (%s)\nCondition: %s\n"
 
-#: scripts/ui/hud.gd:710
+#: scripts/ui/hud.gd:718
 msgid "Евакуація: %s\n"
 msgstr "Evacuation: %s\n"
 
-#: scripts/ui/hud.gd:710
+#: scripts/ui/hud.gd:718
 msgid "позначено"
 msgstr "marked"
 
-#: scripts/ui/hud.gd:710
+#: scripts/ui/hud.gd:718
 msgid "не викликано"
 msgstr "not called"
 
-#: scripts/ui/hud.gd:711
+#: scripts/ui/hud.gd:719
 msgid "Медична допомога: %s\n\n"
 msgstr "First aid: %s\n\n"
 
-#: scripts/ui/hud.gd:711
+#: scripts/ui/hud.gd:719
 msgid "надано"
 msgstr "given"
 
-#: scripts/ui/hud.gd:712
+#: scripts/ui/hud.gd:720
 msgid "[color=#%s]Натисніть 7 / ЕВАКУАЦІЯ, щоб викликати машину.[/color]\nДоступно машин: %d"
 msgstr "[color=#%s]Press 7 / EVACUATION to call a vehicle.[/color]\nVehicles available: %d"
 
-#: scripts/ui/hud.gd:716
+#: scripts/ui/hud.gd:724
 msgid "[color=#%s]Нічого не вибрано.[/color]\n\nЛКМ: підрозділ / техніка\nCtrl+ЛКМ, 2×клік: один боєць\nРамка ЛКМ (Alt: бійці)\nПКМ по місцевості: наказ\nПКМ із протягуванням: рубіж\nПКМ по ворогу: позначити ціль\nЛКМ по пораненому, 7: евакуація\nF супровід, H огляд, Space пауза"
 msgstr "[color=#%s]Nothing selected.[/color]\n\nLMB: unit / vehicle\nCtrl+LMB, double-click: one soldier\nLMB box (Alt: soldiers)\nRMB on the ground: order\nRMB drag: a line\nRMB on an enemy: mark the target\nLMB on a wounded man, 7: evacuation\nF follow, H overview, Space pause"
 
-#: scripts/ui/hud.gd:720
+#: scripts/ui/hud.gd:728
 msgid "утримання"
 msgstr "holding"
 
-#: scripts/ui/hud.gd:720
+#: scripts/ui/hud.gd:728
 msgid "посадка"
 msgstr "mounting"
 
-#: scripts/ui/hud.gd:720
+#: scripts/ui/hud.gd:728
 msgid "у машині"
 msgstr "in the vehicle"
 
-#: scripts/ui/hud.gd:720
+#: scripts/ui/hud.gd:728
 msgid "оборона"
 msgstr "defence"
 
-#: scripts/ui/hud.gd:720
+#: scripts/ui/hud.gd:728
 msgid "зачистка окопу"
 msgstr "clearing a trench"
 
-#: scripts/ui/hud.gd:720
+#: scripts/ui/hud.gd:728
 msgid "конвой"
 msgstr "escort"
 
-#: scripts/ui/hud.gd:720
+#: scripts/ui/hud.gd:728
 msgid "у будівлі"
 msgstr "in a building"
 
-#: scripts/ui/hud.gd:720
+#: scripts/ui/hud.gd:728
 msgid "зачистка будівлі"
 msgstr "clearing a building"
 
-#: scripts/ui/hud.gd:722
+#: scripts/ui/hud.gd:730
 msgid "[b]%s[/b]   [color=#%s]наказ: %s[/color]\n"
 msgstr "[b]%s[/b]   [color=#%s]order: %s[/color]\n"
 
-#: scripts/ui/hud.gd:725
+#: scripts/ui/hud.gd:733
 msgid "[color=#%s]Мораль[/color] %s   [color=#%s]Подавлення[/color] %s\n"
 msgstr "[color=#%s]Morale[/color] %s   [color=#%s]Suppression[/color] %s\n"
 
-#: scripts/ui/hud.gd:728
+#: scripts/ui/hud.gd:736
 msgid "У машині: %s\n"
 msgstr "In the vehicle: %s\n"
 
-#: scripts/ui/hud.gd:731
+#: scripts/ui/hud.gd:739
 msgid "[color=#888888]%s %-9s евакуйовано[/color]\n"
 msgstr "[color=#888888]%s %-9s evacuated[/color]\n"
 
-#: scripts/ui/hud.gd:744
+#: scripts/ui/hud.gd:759
 msgid "[color=#%s]⏳ Командир вибув — відділення без командування ще ~%d с[/color]\n"
 msgstr "[color=#%s]⏳ Leader down — the squad has no command for ~%d s more[/color]\n"
 
-#: scripts/ui/hud.gd:746
+#: scripts/ui/hud.gd:761
 msgid "[color=#%s]Командує %s[/color]\n"
 msgstr "[color=#%s]%s in command[/color]\n"
 
-#: scripts/ui/hud.gd:748
+#: scripts/ui/hud.gd:763
 msgid "[color=#%s]Командир вибув — керує старший[/color]\n"
 msgstr "[color=#%s]Leader down — the senior soldier is in command[/color]\n"
 
-#: scripts/ui/hud.gd:750
+#: scripts/ui/hud.gd:765
 msgid "\n+ ще %d підрозділ(и) у вибраному"
 msgstr "\n+ %d more unit(s) selected"
 
-#: scripts/ui/hud.gd:751
+#: scripts/ui/hud.gd:766
 msgid "[color=#%s]Клік по бійцю — лише він\nShift+клік — додати до вибраних[/color]"
 msgstr "[color=#%s]Click a soldier — only him\nShift+click — add to the selection[/color]"
 
-#: scripts/ui/hud.gd:754
+#: scripts/ui/hud.gd:769
 msgid "[b]ВИБРАНО БІЙЦІВ: %d[/b]  [color=#%s](окремо від відділення)[/color]\n"
 msgstr "[b]SOLDIERS SELECTED: %d[/b]  [color=#%s](apart from the squad)[/color]\n"
 
-#: scripts/ui/hud.gd:759
+#: scripts/ui/hud.gd:774
 msgid "з відділенням"
 msgstr "with the squad"
 
-#: scripts/ui/hud.gd:761
+#: scripts/ui/hud.gd:776
 msgid "   стан:%s%s\n"
 msgstr "   state:%s%s\n"
 
-#: scripts/ui/hud.gd:761
+#: scripts/ui/hud.gd:776
 msgid "  [color=#%s]пам'ять: %s[/color]"
 msgstr "  [color=#%s]memory: %s[/color]"
 
-#: scripts/ui/hud.gd:762
+#: scripts/ui/hud.gd:777
 msgid "\n[color=#%s]Наказ усьому відділенню поверне бійців до строю.[/color]"
 msgstr "\n[color=#%s]An order to the whole squad brings the soldiers back into the ranks.[/color]"
 
-#: scripts/ui/hud.gd:764
+#: scripts/ui/hud.gd:779
 msgid "справна"
 msgstr "operational"
 
-#: scripts/ui/hud.gd:764
+#: scripts/ui/hud.gd:779
 msgid "пошкоджена"
 msgstr "damaged"
 
-#: scripts/ui/hud.gd:764
+#: scripts/ui/hud.gd:779
 msgid "знерухомлена"
 msgstr "immobilised"
 
-#: scripts/ui/hud.gd:764
+#: scripts/ui/hud.gd:779
 msgid "знищена"
 msgstr "destroyed"
 
-#: scripts/ui/hud.gd:766
+#: scripts/ui/hud.gd:781
 msgid "Стан: %s   Міцність %s %d%%\n"
 msgstr "Condition: %s   Integrity %s %d%%\n"
 
-#: scripts/ui/hud.gd:767
+#: scripts/ui/hud.gd:782
 msgid "Десант: %d / %d\n"
 msgstr "Troops: %d / %d\n"
 
-#: scripts/ui/hud.gd:769
+#: scripts/ui/hud.gd:784
 msgid "Боєкомплект для піхоти: набої %s, гранати %s\n"
 msgstr "Infantry ammo stock: rounds %s, grenades %s\n"
 
-#: scripts/ui/hud.gd:771
+#: scripts/ui/hud.gd:786
 msgid "Озброєння: %s (%d)\n"
 msgstr "Armament: %s (%d)\n"
 
-#: scripts/ui/hud.gd:773
+#: scripts/ui/hud.gd:788
 msgid "[color=#%s]Веде вогонь по цілі[/color]\n"
 msgstr "[color=#%s]Engaging a target[/color]\n"
 
-#: scripts/ui/hud.gd:775
+#: scripts/ui/hud.gd:790
 msgid "Приписаний підрозділ: %s"
 msgstr "Attached unit: %s"
 
-#: scripts/ui/hud.gd:822
+#: scripts/ui/hud.gd:837
 msgid "ПОСАДКА@десант"
 msgstr "MOUNT"
 
-#: scripts/ui/hud.gd:831
+#: scripts/ui/hud.gd:846
 msgid "ПКМ"
 msgstr "RMB"
 
-#: scripts/ui/hud.gd:833
+#: scripts/ui/hud.gd:848
 msgid "ВИБІР ЦІЛІ: ЛКМ — застосувати, ПКМ / Esc — скасувати"
 msgstr "TARGETING: LMB — apply, RMB / Esc — cancel"
 
-#: scripts/ui/hud.gd:835
+#: scripts/ui/hud.gd:850
 msgid "УТРИМУВАТИ"
 msgstr "HOLD"
 
-#: scripts/ui/hud.gd:835
+#: scripts/ui/hud.gd:850
 msgid "ЗАЧИСТКА ОКОПУ (по точці в окопі) або БУДІВЛІ (по будинку)"
 msgstr "CLEAR A TRENCH (point in a trench) or a BUILDING (on a building)"
 
-#: scripts/ui/hud.gd:836
+#: scripts/ui/hud.gd:851
 msgid "ПОДАВЛЕННЯ (по точці, ~30 с)"
 msgstr "SUPPRESS (on a point, ~30 s)"
 
-#: scripts/ui/hud.gd:837
+#: scripts/ui/hud.gd:852
 msgid "Режим наказу: %s — %s по місцевості%s"
 msgstr "Order mode: %s — %s on the ground%s"
 
-#: scripts/ui/hud.gd:838
+#: scripts/ui/hud.gd:853
 msgid "  (один наказ; Shift — залишити)"
 msgstr "  (one order; Shift — keep it)"
 
-#: scripts/ui/hud.gd:840
+#: scripts/ui/hud.gd:855
 msgid "Виберіть підрозділ: ЛКМ по бійцях або Tab   ·   F1 — керування   ·   ⚙ — налаштування"
 msgstr "Select a unit: LMB on soldiers or Tab   ·   F1 — controls   ·   ⚙ — settings"
 
-#: scripts/ui/hud.gd:923
+#: scripts/ui/hud.gd:938
 msgid "ОПТИЧНИЙ ЗУМ x%.1f — дрон на місці"
 msgstr "OPTICAL ZOOM x%.1f — drone holds position"
 
-#: scripts/ui/hud.gd:934
+#: scripts/ui/hud.gd:949
 msgid "%d м/с"
 msgstr "%d m/s"
 
-#: scripts/ui/hud.gd:937
+#: scripts/ui/hud.gd:952
 msgid "СУПРОВІД"
 msgstr "FOLLOW"
 
-#: scripts/ui/hud.gd:939
+#: scripts/ui/hud.gd:954
 msgid "АВТОПІЛОТ → ТОЧКА"
 msgstr "AUTOPILOT → POINT"
 
@@ -3739,63 +3795,63 @@ msgstr "HELP!"
 msgid "ВИНОСЯТЬ"
 msgstr "CARRIED OUT"
 
-#: scripts/ui/markers.gd:141
+#: scripts/ui/markers.gd:143
 msgid "ЦІЛЬ"
 msgstr "TARGET"
 
-#: scripts/ui/markers.gd:214
+#: scripts/ui/markers.gd:216
 msgid "ТМ"
 msgstr "AT"
 
-#: scripts/ui/markers.gd:223
+#: scripts/ui/markers.gd:225
 msgid "ПОЛОНЕНИЙ"
 msgstr "PRISONER"
 
-#: scripts/ui/markers.gd:234
+#: scripts/ui/markers.gd:236
 msgid "РОЗВІДДРОН"
 msgstr "RECON UAV"
 
-#: scripts/ui/markers.gd:244
+#: scripts/ui/markers.gd:246
 msgid "FPV %dс"
 msgstr "FPV %ds"
 
-#: scripts/ui/markers.gd:277
+#: scripts/ui/markers.gd:279
 msgid "FPV — ЛКМ ПО ЦІЛІ"
 msgstr "FPV — LMB ON THE TARGET"
 
-#: scripts/ui/markers.gd:309
+#: scripts/ui/markers.gd:311
 msgid "%d с"
 msgstr "%d s"
 
-#: scripts/ui/markers.gd:309
+#: scripts/ui/markers.gd:311
 msgid "%d хв"
 msgstr "%d min"
 
-#: scripts/ui/markers.gd:320
+#: scripts/ui/markers.gd:322
 msgid "%s тому"
 msgstr "%s ago"
 
-#: scripts/ui/markers.gd:329
+#: scripts/ui/markers.gd:331
 msgid "уражено"
 msgstr "hit"
 
-#: scripts/ui/markers.gd:493
+#: scripts/ui/markers.gd:540
 msgid "ПОДАВЛЕННЯ"
 msgstr "SUPPRESS"
 
-#: scripts/ui/markers.gd:496
+#: scripts/ui/markers.gd:543
 msgid " — рубіж"
 msgstr " — line"
 
-#: scripts/ui/markers.gd:498
+#: scripts/ui/markers.gd:545
 msgid " — зайняти будівлю"
 msgstr " — occupy the building"
 
-#: scripts/ui/markers.gd:500
+#: scripts/ui/markers.gd:547
 msgid "ЗАЧИСТКА БУДІВЛІ"
 msgstr "CLEAR THE BUILDING"
 
-#: scripts/ui/markers.gd:501
+#: scripts/ui/markers.gd:548
 msgid "  (ПКМ)"
 msgstr "  (RMB)"
 
@@ -4703,39 +4759,15 @@ msgstr "START TRAINING  ▸"
 msgid "ЗАВАНТАЖЕННЯ МІСЦЕВОСТІ…"
 msgstr "LOADING THE TERRAIN…"
 
-#: scripts/units/soldier.gd:826
+#: scripts/units/soldier.gd:839
 msgid "%s: немає набоїв!"
 msgstr "%s: out of ammunition!"
 
-#: scripts/units/soldier.gd:856
-msgid "немає набоїв"
-msgstr "out of ammo"
-
-#: scripts/units/soldier.gd:858
-msgid "перезаряджає"
-msgstr "reloading"
-
-#: scripts/units/soldier.gd:865
-msgid "береже набої"
-msgstr "saving ammo"
-
-#: scripts/units/soldier.gd:867
-msgid "немає видимості"
-msgstr "no line of sight"
-
-#: scripts/units/soldier.gd:868
-msgid "ціль не виявлена"
-msgstr "no target spotted"
-
-#: scripts/units/soldier.gd:870
+#: scripts/units/soldier.gd:883
 msgid "далеко"
 msgstr "out of range"
 
-#: scripts/units/soldier.gd:872
-msgid "рухається"
-msgstr "moving"
-
-#: scripts/units/soldier.gd:936
+#: scripts/units/soldier.gd:949
 msgid "надано першу допомогу (%s)"
 msgstr "first aid given (%s)"
 

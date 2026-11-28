@@ -101,10 +101,11 @@ func fire(shooter, target, w: Dictionary) -> void:
 			W.fx.sparks(to)
 	else:
 		W.fx.impact(end)
-		_suppress_near(end, float(w["supp"]), shooter.side, float(AIConfig.NEAR_MISS_RADIUS.get(w.get("snd", "rifle"), 3.5)))
-	_crack(from, end, float(w["supp"]), shooter.side, target)
+		_suppress_near(end, float(w["supp"]), shooter.side, float(AIConfig.NEAR_MISS_RADIUS.get(w.get("snd", "rifle"), 3.5)), from, shooter)
+	_crack(from, end, float(w["supp"]), shooter.side, target, shooter)
 	if target is Soldier:
 		target.add_suppression(float(w["supp"]) * (0.5 if hit else 1.0), "bullet")
+		target.note_fire(from, shooter)
 		if target.squad != null and target.squad.side != shooter.side:
 			target.squad.hear(shooter.global_position, shooter)
 	_alert(shooter)
@@ -140,18 +141,20 @@ func fire_at_point(shooter, pt: Vector3) -> void:
 	shooter.model.do_kick()
 
 
-func _suppress_near(pos: Vector3, amount: float, from_side: int, radius: float) -> void:
+func _suppress_near(pos: Vector3, amount: float, from_side: int, radius: float, origin = null, shooter = null) -> void:
 	for u in W.units:
 		if u.side == from_side or not u.is_active():
 			continue
 		var d: float = u.global_position.distance_to(pos)
 		if d < radius:
 			u.add_suppression(amount * (1.0 - d / radius), "bullet")
+			if origin != null:
+				u.note_fire(origin, shooter)
 
 
 ## Rounds cracking past: everyone of the other side close to the last metres
 ## of the trajectory feels it, not only the target.
-func _crack(from: Vector3, to: Vector3, supp: float, from_side: int, skip = null) -> void:
+func _crack(from: Vector3, to: Vector3, supp: float, from_side: int, skip = null, shooter = null) -> void:
 	var seg := to - from
 	var L := seg.length()
 	if L < 1.0:
@@ -166,6 +169,7 @@ func _crack(from: Vector3, to: Vector3, supp: float, from_side: int, skip = null
 		var d := p.distance_to(from + dir * t)
 		if d < AIConfig.CRACK_RADIUS:
 			u.add_suppression(supp * AIConfig.CRACK_FACTOR * (1.0 - d / AIConfig.CRACK_RADIUS), "crack")
+			u.note_fire(from, shooter)
 
 
 ## Suppressive fire at a point (last known enemy position): rounds land around

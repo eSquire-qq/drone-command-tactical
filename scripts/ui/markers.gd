@@ -116,6 +116,8 @@ func _draw() -> void:
 			draw_primitive(tri, PackedColorArray([col, col, col]), PackedVector2Array())
 			if u.suppression > 60.0:
 				draw_arc(sp + Vector2(0, -2), 9.0, PI * 1.1, PI * 1.9, 6, Color(UIK.ALERT, 0.8), 1.5)
+			if u.selected:
+				_draw_fire_state(f, u, sp)
 			if u.selected and u.solo != "" and u.moving:
 				var fa = _sp(u.global_position + Vector3(0, 0.3, 0))
 				var fb = _sp(u.slot + Vector3(0, 0.3, 0))
@@ -361,6 +363,45 @@ func _draw_brackets(p, s: float, c: Color) -> void:
 			var corner = q + Vector2(sx * s, sy * s)
 			draw_line(corner, corner - Vector2(sx * k, 0), c, 2.0)
 			draw_line(corner, corner - Vector2(0, sy * k), c, 2.0)
+
+
+# ------------------------------------------------------------------ fire state (F2)
+const FIRE_ARROW_T := 5.0      # the arrow stays this long after the last round
+
+
+## Next to a selected man: where the fire at him comes from (an arrow — red to
+## a shooter we see, amber with "?" when only the direction is known), and why
+## he is not firing (close up; far out only the ⊘ sign).
+func _draw_fire_state(f: Font, u, sp: Vector2) -> void:
+	var age: float = W.time - u.fire_from_t
+	if age < FIRE_ARROW_T:
+		var p0 = _sp(u.global_position + Vector3(0, 1.0, 0))
+		var dir3: Vector3 = u.fire_from - u.global_position
+		dir3.y = 0.0
+		if p0 != null and dir3.length() > 1.0:
+			var p1 = _sp(u.global_position + Vector3(0, 1.0, 0) + dir3.normalized() * 6.0)
+			if p1 != null and (p1 - p0).length() > 0.5:
+				var d2: Vector2 = (p1 - p0).normalized()
+				var a := clampf(1.0 - age / FIRE_ARROW_T, 0.25, 1.0)
+				var col := Color(UIK.ALERT if u.fire_from_known else UIK.WOUND, a)
+				var s: Vector2 = p0 + d2 * 12.0
+				var e: Vector2 = p0 + d2 * 34.0
+				draw_line(s, e, col, 2.0)
+				var n := Vector2(-d2.y, d2.x)
+				draw_primitive(PackedVector2Array([e + d2 * 7.0, e + n * 4.5, e - n * 4.5]), PackedColorArray([col, col, col]), PackedVector2Array())
+				if not u.fire_from_known:
+					draw_string(f, e + d2 * 9.0 + Vector2(-3, 4), "?", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, col)
+	if u.squad == null or u.squad.threat_level() <= 0:
+		return
+	var r: String = u.fire_reason()
+	if r == "":
+		return
+	# the full reason for one selected man (or very close up); a squad gets
+	# the sign only, or eight labels would pile up
+	var one: bool = W.command.selection.size() == 1 and W.command.selection[0] is Soldier
+	var close: bool = one or (W.cam != null and W.cam.dist < 40.0)
+	var txt := ("⊘ " + HUD.short_reason(r)) if close else "⊘"
+	draw_string(f, sp + Vector2(-6, -10), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color(UIK.WOUND, 0.95))
 
 
 # ------------------------------------------------------------------ vision preview (F1)

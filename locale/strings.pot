@@ -359,15 +359,15 @@ msgstr ""
 msgid "Дрон: виявлено %s"
 msgstr ""
 
-#: scripts/combat/combat_system.gd:387
+#: scripts/combat/combat_system.gd:391
 msgid "Противник веде мінометний вогонь"
 msgstr ""
 
-#: scripts/combat/combat_system.gd:461
+#: scripts/combat/combat_system.gd:465
 msgid "FPV-дрон у повітрі, підліт ~%d с"
 msgstr ""
 
-#: scripts/combat/combat_system.gd:483
+#: scripts/combat/combat_system.gd:487
 msgid "УВАГА! Пуск ПТУР по %s!"
 msgstr ""
 
@@ -2271,15 +2271,19 @@ msgstr ""
 msgid "%s, %.1f м/с"
 msgstr ""
 
-#: scripts/mission/battlefield.gd:105
+#: scripts/mission/battlefield.gd:77
+msgid " м/с"
+msgstr ""
+
+#: scripts/mission/battlefield.gd:116
 msgid "Зруйновано укриття: %s"
 msgstr ""
 
-#: scripts/mission/battlefield.gd:115
+#: scripts/mission/battlefield.gd:126
 msgid "укриття зруйновано, змінюємо позицію."
 msgstr ""
 
-#: scripts/mission/battlefield.gd:115
+#: scripts/mission/battlefield.gd:126
 msgid "укриття пошкоджено."
 msgstr ""
 
@@ -3135,255 +3139,307 @@ msgstr ""
 msgid "ЗНИЩЕНО"
 msgstr ""
 
-#: scripts/ui/hud.gd:652
+#: scripts/ui/hud.gd:637
+msgid "немає видимості"
+msgstr ""
+
+#: scripts/ui/hud.gd:637
+msgid "не бачить"
+msgstr ""
+
+#: scripts/ui/hud.gd:637
+msgid "ціль не виявлена"
+msgstr ""
+
+#: scripts/ui/hud.gd:637
+msgid "нема цілі"
+msgstr ""
+
+#: scripts/ui/hud.gd:638
+msgid "перезаряджає"
+msgstr ""
+
+#: scripts/ui/hud.gd:638
+msgid "перезаряд."
+msgstr ""
+
+#: scripts/ui/hud.gd:638
+msgid "притиснут."
+msgstr ""
+
+#: scripts/ui/hud.gd:638
+msgid "немає набоїв"
+msgstr ""
+
+#: scripts/ui/hud.gd:638
+msgid "без набоїв"
+msgstr ""
+
+#: scripts/ui/hud.gd:639
+msgid "береже набої"
+msgstr ""
+
+#: scripts/ui/hud.gd:639
+msgid "береже БК"
+msgstr ""
+
+#: scripts/ui/hud.gd:639
+msgid "рухається"
+msgstr ""
+
+#: scripts/ui/hud.gd:639
+msgid "у русі"
+msgstr ""
+
+#: scripts/ui/hud.gd:660
 msgid "[color=#%s]Гранати[/color] %s"
 msgstr ""
 
-#: scripts/ui/hud.gd:654
+#: scripts/ui/hud.gd:662
 msgid "[color=#%s]ВОГ[/color] %s"
 msgstr ""
 
-#: scripts/ui/hud.gd:655
+#: scripts/ui/hud.gd:663
 msgid "[color=#%s]РПГ[/color] %d"
 msgstr ""
 
-#: scripts/ui/hud.gd:656
+#: scripts/ui/hud.gd:664
 msgid "[color=#%s]Дим[/color] %d"
 msgstr ""
 
-#: scripts/ui/hud.gd:688
+#: scripts/ui/hud.gd:696
 msgid "▲ під вогнем"
 msgstr ""
 
-#: scripts/ui/hud.gd:688
+#: scripts/ui/hud.gd:696
 msgid "▲▲ притиснутий"
 msgstr ""
 
-#: scripts/ui/hud.gd:695
+#: scripts/ui/hud.gd:703
 msgid "[color=#%s]ЗДОР.[/color]"
 msgstr ""
 
-#: scripts/ui/hud.gd:697
+#: scripts/ui/hud.gd:705
 msgid "[color=#%s]ПОРАН.[/color]"
 msgstr ""
 
-#: scripts/ui/hud.gd:699
+#: scripts/ui/hud.gd:707
 msgid "[color=#%s]НЕДІЄЗД. %s[/color]"
 msgstr ""
 
-#: scripts/ui/hud.gd:700
+#: scripts/ui/hud.gd:708
 msgid "[color=#888888]ЗАГИН.[/color]"
 msgstr ""
 
-#: scripts/ui/hud.gd:709
+#: scripts/ui/hud.gd:717
 msgid "[b]ПОРАНЕНИЙ[/b]\n%s (%s)\nСтан: %s\n"
 msgstr ""
 
-#: scripts/ui/hud.gd:710
+#: scripts/ui/hud.gd:718
 msgid "Евакуація: %s\n"
 msgstr ""
 
-#: scripts/ui/hud.gd:710
+#: scripts/ui/hud.gd:718
 msgid "позначено"
 msgstr ""
 
-#: scripts/ui/hud.gd:710
+#: scripts/ui/hud.gd:718
 msgid "не викликано"
 msgstr ""
 
-#: scripts/ui/hud.gd:711
+#: scripts/ui/hud.gd:719
 msgid "Медична допомога: %s\n\n"
 msgstr ""
 
-#: scripts/ui/hud.gd:711
+#: scripts/ui/hud.gd:719
 msgid "надано"
 msgstr ""
 
-#: scripts/ui/hud.gd:712
+#: scripts/ui/hud.gd:720
 msgid "[color=#%s]Натисніть 7 / ЕВАКУАЦІЯ, щоб викликати машину.[/color]\nДоступно машин: %d"
 msgstr ""
 
-#: scripts/ui/hud.gd:716
+#: scripts/ui/hud.gd:724
 msgid "[color=#%s]Нічого не вибрано.[/color]\n\nЛКМ: підрозділ / техніка\nCtrl+ЛКМ, 2×клік: один боєць\nРамка ЛКМ (Alt: бійці)\nПКМ по місцевості: наказ\nПКМ із протягуванням: рубіж\nПКМ по ворогу: позначити ціль\nЛКМ по пораненому, 7: евакуація\nF супровід, H огляд, Space пауза"
 msgstr ""
 
-#: scripts/ui/hud.gd:720
+#: scripts/ui/hud.gd:728
 msgid "утримання"
 msgstr ""
 
-#: scripts/ui/hud.gd:720
+#: scripts/ui/hud.gd:728
 msgid "посадка"
 msgstr ""
 
-#: scripts/ui/hud.gd:720
+#: scripts/ui/hud.gd:728
 msgid "у машині"
 msgstr ""
 
-#: scripts/ui/hud.gd:720
+#: scripts/ui/hud.gd:728
 msgid "оборона"
 msgstr ""
 
-#: scripts/ui/hud.gd:720
+#: scripts/ui/hud.gd:728
 msgid "зачистка окопу"
 msgstr ""
 
-#: scripts/ui/hud.gd:720
+#: scripts/ui/hud.gd:728
 msgid "конвой"
 msgstr ""
 
-#: scripts/ui/hud.gd:720
+#: scripts/ui/hud.gd:728
 msgid "у будівлі"
 msgstr ""
 
-#: scripts/ui/hud.gd:720
+#: scripts/ui/hud.gd:728
 msgid "зачистка будівлі"
 msgstr ""
 
-#: scripts/ui/hud.gd:722
+#: scripts/ui/hud.gd:730
 msgid "[b]%s[/b]   [color=#%s]наказ: %s[/color]\n"
 msgstr ""
 
-#: scripts/ui/hud.gd:725
+#: scripts/ui/hud.gd:733
 msgid "[color=#%s]Мораль[/color] %s   [color=#%s]Подавлення[/color] %s\n"
 msgstr ""
 
-#: scripts/ui/hud.gd:728
+#: scripts/ui/hud.gd:736
 msgid "У машині: %s\n"
 msgstr ""
 
-#: scripts/ui/hud.gd:731
+#: scripts/ui/hud.gd:739
 msgid "[color=#888888]%s %-9s евакуйовано[/color]\n"
 msgstr ""
 
-#: scripts/ui/hud.gd:744
+#: scripts/ui/hud.gd:759
 msgid "[color=#%s]⏳ Командир вибув — відділення без командування ще ~%d с[/color]\n"
 msgstr ""
 
-#: scripts/ui/hud.gd:746
+#: scripts/ui/hud.gd:761
 msgid "[color=#%s]Командує %s[/color]\n"
 msgstr ""
 
-#: scripts/ui/hud.gd:748
+#: scripts/ui/hud.gd:763
 msgid "[color=#%s]Командир вибув — керує старший[/color]\n"
 msgstr ""
 
-#: scripts/ui/hud.gd:750
+#: scripts/ui/hud.gd:765
 msgid "\n+ ще %d підрозділ(и) у вибраному"
 msgstr ""
 
-#: scripts/ui/hud.gd:751
+#: scripts/ui/hud.gd:766
 msgid "[color=#%s]Клік по бійцю — лише він\nShift+клік — додати до вибраних[/color]"
 msgstr ""
 
-#: scripts/ui/hud.gd:754
+#: scripts/ui/hud.gd:769
 msgid "[b]ВИБРАНО БІЙЦІВ: %d[/b]  [color=#%s](окремо від відділення)[/color]\n"
 msgstr ""
 
-#: scripts/ui/hud.gd:759
+#: scripts/ui/hud.gd:774
 msgid "з відділенням"
 msgstr ""
 
-#: scripts/ui/hud.gd:761
+#: scripts/ui/hud.gd:776
 msgid "   стан:%s%s\n"
 msgstr ""
 
-#: scripts/ui/hud.gd:761
+#: scripts/ui/hud.gd:776
 msgid "  [color=#%s]пам'ять: %s[/color]"
 msgstr ""
 
-#: scripts/ui/hud.gd:762
+#: scripts/ui/hud.gd:777
 msgid "\n[color=#%s]Наказ усьому відділенню поверне бійців до строю.[/color]"
 msgstr ""
 
-#: scripts/ui/hud.gd:764
+#: scripts/ui/hud.gd:779
 msgid "справна"
 msgstr ""
 
-#: scripts/ui/hud.gd:764
+#: scripts/ui/hud.gd:779
 msgid "пошкоджена"
 msgstr ""
 
-#: scripts/ui/hud.gd:764
+#: scripts/ui/hud.gd:779
 msgid "знерухомлена"
 msgstr ""
 
-#: scripts/ui/hud.gd:764
+#: scripts/ui/hud.gd:779
 msgid "знищена"
 msgstr ""
 
-#: scripts/ui/hud.gd:766
+#: scripts/ui/hud.gd:781
 msgid "Стан: %s   Міцність %s %d%%\n"
 msgstr ""
 
-#: scripts/ui/hud.gd:767
+#: scripts/ui/hud.gd:782
 msgid "Десант: %d / %d\n"
 msgstr ""
 
-#: scripts/ui/hud.gd:769
+#: scripts/ui/hud.gd:784
 msgid "Боєкомплект для піхоти: набої %s, гранати %s\n"
 msgstr ""
 
-#: scripts/ui/hud.gd:771
+#: scripts/ui/hud.gd:786
 msgid "Озброєння: %s (%d)\n"
 msgstr ""
 
-#: scripts/ui/hud.gd:773
+#: scripts/ui/hud.gd:788
 msgid "[color=#%s]Веде вогонь по цілі[/color]\n"
 msgstr ""
 
-#: scripts/ui/hud.gd:775
+#: scripts/ui/hud.gd:790
 msgid "Приписаний підрозділ: %s"
 msgstr ""
 
-#: scripts/ui/hud.gd:822
+#: scripts/ui/hud.gd:837
 msgid "ПОСАДКА@десант"
 msgstr ""
 
-#: scripts/ui/hud.gd:831
+#: scripts/ui/hud.gd:846
 msgid "ПКМ"
 msgstr ""
 
-#: scripts/ui/hud.gd:833
+#: scripts/ui/hud.gd:848
 msgid "ВИБІР ЦІЛІ: ЛКМ — застосувати, ПКМ / Esc — скасувати"
 msgstr ""
 
-#: scripts/ui/hud.gd:835
+#: scripts/ui/hud.gd:850
 msgid "УТРИМУВАТИ"
 msgstr ""
 
-#: scripts/ui/hud.gd:835
+#: scripts/ui/hud.gd:850
 msgid "ЗАЧИСТКА ОКОПУ (по точці в окопі) або БУДІВЛІ (по будинку)"
 msgstr ""
 
-#: scripts/ui/hud.gd:836
+#: scripts/ui/hud.gd:851
 msgid "ПОДАВЛЕННЯ (по точці, ~30 с)"
 msgstr ""
 
-#: scripts/ui/hud.gd:837
+#: scripts/ui/hud.gd:852
 msgid "Режим наказу: %s — %s по місцевості%s"
 msgstr ""
 
-#: scripts/ui/hud.gd:838
+#: scripts/ui/hud.gd:853
 msgid "  (один наказ; Shift — залишити)"
 msgstr ""
 
-#: scripts/ui/hud.gd:840
+#: scripts/ui/hud.gd:855
 msgid "Виберіть підрозділ: ЛКМ по бійцях або Tab   ·   F1 — керування   ·   ⚙ — налаштування"
 msgstr ""
 
-#: scripts/ui/hud.gd:923
+#: scripts/ui/hud.gd:938
 msgid "ОПТИЧНИЙ ЗУМ x%.1f — дрон на місці"
 msgstr ""
 
-#: scripts/ui/hud.gd:934
+#: scripts/ui/hud.gd:949
 msgid "%d м/с"
 msgstr ""
 
-#: scripts/ui/hud.gd:937
+#: scripts/ui/hud.gd:952
 msgid "СУПРОВІД"
 msgstr ""
 
-#: scripts/ui/hud.gd:939
+#: scripts/ui/hud.gd:954
 msgid "АВТОПІЛОТ → ТОЧКА"
 msgstr ""
 
@@ -3739,63 +3795,63 @@ msgstr ""
 msgid "ВИНОСЯТЬ"
 msgstr ""
 
-#: scripts/ui/markers.gd:141
+#: scripts/ui/markers.gd:143
 msgid "ЦІЛЬ"
 msgstr ""
 
-#: scripts/ui/markers.gd:214
+#: scripts/ui/markers.gd:216
 msgid "ТМ"
 msgstr ""
 
-#: scripts/ui/markers.gd:223
+#: scripts/ui/markers.gd:225
 msgid "ПОЛОНЕНИЙ"
 msgstr ""
 
-#: scripts/ui/markers.gd:234
+#: scripts/ui/markers.gd:236
 msgid "РОЗВІДДРОН"
 msgstr ""
 
-#: scripts/ui/markers.gd:244
+#: scripts/ui/markers.gd:246
 msgid "FPV %dс"
 msgstr ""
 
-#: scripts/ui/markers.gd:277
+#: scripts/ui/markers.gd:279
 msgid "FPV — ЛКМ ПО ЦІЛІ"
 msgstr ""
 
-#: scripts/ui/markers.gd:309
+#: scripts/ui/markers.gd:311
 msgid "%d с"
 msgstr ""
 
-#: scripts/ui/markers.gd:309
+#: scripts/ui/markers.gd:311
 msgid "%d хв"
 msgstr ""
 
-#: scripts/ui/markers.gd:320
+#: scripts/ui/markers.gd:322
 msgid "%s тому"
 msgstr ""
 
-#: scripts/ui/markers.gd:329
+#: scripts/ui/markers.gd:331
 msgid "уражено"
 msgstr ""
 
-#: scripts/ui/markers.gd:493
+#: scripts/ui/markers.gd:540
 msgid "ПОДАВЛЕННЯ"
 msgstr ""
 
-#: scripts/ui/markers.gd:496
+#: scripts/ui/markers.gd:543
 msgid " — рубіж"
 msgstr ""
 
-#: scripts/ui/markers.gd:498
+#: scripts/ui/markers.gd:545
 msgid " — зайняти будівлю"
 msgstr ""
 
-#: scripts/ui/markers.gd:500
+#: scripts/ui/markers.gd:547
 msgid "ЗАЧИСТКА БУДІВЛІ"
 msgstr ""
 
-#: scripts/ui/markers.gd:501
+#: scripts/ui/markers.gd:548
 msgid "  (ПКМ)"
 msgstr ""
 
@@ -4703,39 +4759,15 @@ msgstr ""
 msgid "ЗАВАНТАЖЕННЯ МІСЦЕВОСТІ…"
 msgstr ""
 
-#: scripts/units/soldier.gd:826
+#: scripts/units/soldier.gd:839
 msgid "%s: немає набоїв!"
 msgstr ""
 
-#: scripts/units/soldier.gd:856
-msgid "немає набоїв"
-msgstr ""
-
-#: scripts/units/soldier.gd:858
-msgid "перезаряджає"
-msgstr ""
-
-#: scripts/units/soldier.gd:865
-msgid "береже набої"
-msgstr ""
-
-#: scripts/units/soldier.gd:867
-msgid "немає видимості"
-msgstr ""
-
-#: scripts/units/soldier.gd:868
-msgid "ціль не виявлена"
-msgstr ""
-
-#: scripts/units/soldier.gd:870
+#: scripts/units/soldier.gd:883
 msgid "далеко"
 msgstr ""
 
-#: scripts/units/soldier.gd:872
-msgid "рухається"
-msgstr ""
-
-#: scripts/units/soldier.gd:936
+#: scripts/units/soldier.gd:949
 msgid "надано першу допомогу (%s)"
 msgstr ""
 

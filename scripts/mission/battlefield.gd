@@ -66,6 +66,17 @@ func wind_text() -> String:
 	return Loc.t("%s, %.1f м/с") % [RadioSystem.bearing(Vector3.ZERO, -wind), sp]
 
 
+## Compact for the top bar: an arrow where the smoke drifts (map north up)
+## and the speed.
+func wind_short() -> String:
+	var sp := wind.length()
+	if sp < 0.05:
+		return Loc.t("штиль")
+	var a := atan2(wind.x, -wind.z)   # 0 = to the north, clockwise
+	var arrows := ["↑", "↗", "→", "↘", "↓", "↙", "←", "↖"]
+	return "%s %.1f" % [arrows[posmod(int(round(a / (PI / 4.0))), 8)], sp] + Loc.t(" м/с")
+
+
 # ------------------------------------------------------------------ explosions
 func on_explosion(pos: Vector3, radius: float, power: float, kind: String) -> void:
 	var cr: float = float(AIConfig.CRATER_R.get(kind, 0.0))

@@ -503,7 +503,7 @@ func _process_body(delta: float) -> void:
 	var rec = "●" if fmod(_t, 1.0) < 0.55 else "○"
 	var mt: float = W.mission.t
 	rec_label.text = "%s REC  T+%s   %s %s%s" % [rec, UIK.mmss(mt), Game.wx("icon"), Game.wx("name"),
-		(Loc.t("   вітер ") + W.field.wind_text()) if W.field else ""]
+		(Loc.t("   вітер ") + W.field.wind_short()) if W.field else ""]
 	rec_label.add_theme_color_override("font_color", UIK.ALERT if fmod(_t, 1.0) < 0.55 else UIK.TEXT)
 	var c = W.cam
 	var hdg = int(fposmod(-rad_to_deg(c.yaw), 360.0))
@@ -629,7 +629,15 @@ func _reason_tag(m) -> String:
 	var r: String = m.fire_reason()
 	if r == "":
 		return ""
-	return "  [color=#%s]⊘ %s[/color]" % [UIK.hex(UIK.WOUND), r]
+	return "  [color=#%s]⊘ %s[/color]" % [UIK.hex(UIK.WOUND), short_reason(r)]
+
+
+## The roster line is narrow: the short form of "why he is not firing".
+static func short_reason(r: String) -> String:
+	var sh := {Loc.t("немає видимості"): Loc.t("не бачить"), Loc.t("ціль не виявлена"): Loc.t("нема цілі"),
+		Loc.t("перезаряджає"): Loc.t("перезаряд."), Loc.t("притиснутий"): Loc.t("притиснут."), Loc.t("немає набоїв"): Loc.t("без набоїв"),
+		Loc.t("береже набої"): Loc.t("береже БК"), Loc.t("рухається"): Loc.t("у русі")}
+	return String(sh.get(r, r))
 
 
 func _ammo_line(sq) -> String:
@@ -736,8 +744,15 @@ func _update_selection() -> void:
 					sup = _psych_tag(m)
 				if m.is_active():
 					sel_meta.append(m)
-					s += "[url=%d]%s%s %-9s[/url] %s%s %s%s%s\n" % [sel_meta.size() - 1, _rank(m), m.rdata["short"], m.uname, _health_tag(m), _ammo_tag(m), act, sup,
-						_reason_tag(m) if o.threat_level() > 0 else ""]
+					# in a fight why he is silent says more than what he does: it takes
+					# the place of the state (one line per man, no wrapping)
+					var rs: String = _reason_tag(m).strip_edges() if o.threat_level() > 0 else ""
+					if m.fire_reason() == Loc.t("притиснутий"):
+						rs = ""   # the ▲▲ tag says it already
+					elif rs != "" and m.psych_state() == Soldier.PS.ALERT:
+						sup = ""  # "alert" is everybody in a fight: no room for it next to the reason
+					s +="[url=%d]%s%s %-9s[/url] %s%s %s%s\n" % [sel_meta.size() - 1, _rank(m), m.rdata["short"], m.uname, _health_tag(m), _ammo_tag(m),
+						act if rs == "" else rs, sup]
 				else:
 					s += "%s %-9s %s %s%s\n" % [m.rdata["short"], m.uname, _health_tag(m), act, sup]
 			if o.leaderless_t > 0.0 and o.active_count() > 0:

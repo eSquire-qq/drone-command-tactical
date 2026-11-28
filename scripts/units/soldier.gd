@@ -24,6 +24,9 @@ var suppression = 0.0
 # suppression model (see AIConfig)
 var supp_level := 0          # 0 calm .. 4 panic
 var supp_heat := 0.0         # recent incoming fire intensity
+var fire_from := Vector3.ZERO   # where the last fire at him came from (HUD arrow)
+var fire_from_t := -99.0
+var fire_from_known := false    # the shooter is seen by our side (else only the direction)
 var stress := 0.0            # long-term stress, fades slowly
 var last_threat_t := -99.0
 var support_k := 1.0         # recovery bonus from calm comrades / leader nearby
@@ -327,6 +330,16 @@ func cover_value() -> float:
 func surprise() -> void:
 	var k: float = (1.15 - 0.15 * discipline) / maxf(vet_speed, 0.5)
 	react_t = maxf(react_t, randf_range(AIConfig.REACT_MIN, AIConfig.REACT_MAX) * k)
+
+
+## Fire came at him from src (the muzzle): remembered for the HUD arrow.
+func note_fire(src: Vector3, shooter) -> void:
+	if side != 0:
+		return
+	fire_from = src
+	fire_from_t = W.time
+	fire_from_known = shooter != null and is_instance_valid(shooter) and (
+		(shooter is Soldier and (shooter.revealed > 0.0 or shooter.marked)) or (shooter is Vehicle and shooter.revealed > 0.0))
 
 
 ## Fear from fire. kind: "bullet" (aimed at / hitting near me), "crack" (rounds
