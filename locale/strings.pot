@@ -135,23 +135,23 @@ msgstr ""
 msgid "Контратака противника"
 msgstr ""
 
-#: scripts/ai/enemy_ai.gd:721
+#: scripts/ai/enemy_ai.gd:733
 msgid "Ворожа %s"
 msgstr ""
 
-#: scripts/ai/enemy_ai.gd:792
+#: scripts/ai/enemy_ai.gd:804
 msgid "піхоту"
 msgstr ""
 
-#: scripts/ai/enemy_ai.gd:793
+#: scripts/ai/enemy_ai.gd:805
 msgid "УВАГА! Ворожий FPV-дрон заходить на %s!"
 msgstr ""
 
-#: scripts/ai/enemy_ai.gd:830
+#: scripts/ai/enemy_ai.gd:842
 msgid "РЕР противника запеленгувала канал нашого дрона! Очікуйте вогневе ураження."
 msgstr ""
 
-#: scripts/ai/enemy_ai.gd:906
+#: scripts/ai/enemy_ai.gd:918
 msgid "Увага! Вхідний мінометний вогонь противника!"
 msgstr ""
 
@@ -1391,7 +1391,7 @@ msgstr ""
 msgid "Налаштування"
 msgstr ""
 
-#: scripts/core/game.gd:441
+#: scripts/core/game.gd:446
 msgid "За планом"
 msgstr ""
 
@@ -3835,23 +3835,23 @@ msgstr ""
 msgid "уражено"
 msgstr ""
 
-#: scripts/ui/markers.gd:540
+#: scripts/ui/markers.gd:534
 msgid "ПОДАВЛЕННЯ"
 msgstr ""
 
-#: scripts/ui/markers.gd:543
+#: scripts/ui/markers.gd:537
 msgid " — рубіж"
 msgstr ""
 
-#: scripts/ui/markers.gd:545
+#: scripts/ui/markers.gd:539
 msgid " — зайняти будівлю"
 msgstr ""
 
-#: scripts/ui/markers.gd:547
+#: scripts/ui/markers.gd:541
 msgid "ЗАЧИСТКА БУДІВЛІ"
 msgstr ""
 
-#: scripts/ui/markers.gd:548
+#: scripts/ui/markers.gd:542
 msgid "  (ПКМ)"
 msgstr ""
 
@@ -4372,7 +4372,7 @@ msgid "Показувати, куди піде підрозділ і де ста
 msgstr ""
 
 #: scripts/ui/settings_panel.gd:26
-msgid "Показувати, що бачить вибраний підрозділ (і що бачитиме з точки наказу)"
+msgid "Показувати, що бачить вибраний підрозділ"
 msgstr ""
 
 #: scripts/ui/settings_panel.gd:28
@@ -4751,11 +4751,11 @@ msgstr ""
 msgid "ПІДКАЗКА • "
 msgstr ""
 
-#: scripts/ui/ui_manager.gd:221
+#: scripts/ui/ui_manager.gd:226
 msgid "ПОЧАТИ НАВЧАННЯ  ▸"
 msgstr ""
 
-#: scripts/ui/ui_manager.gd:286
+#: scripts/ui/ui_manager.gd:291
 msgid "ЗАВАНТАЖЕННЯ МІСЦЕВОСТІ…"
 msgstr ""
 

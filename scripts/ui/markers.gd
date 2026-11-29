@@ -411,8 +411,7 @@ var _vq_key := ""
 var _vq_t := 0
 
 
-## The ground the selected unit sees now, or — while an order is being placed —
-## would see from the order point. Recomputed at most twice a second.
+## The ground the selected unit sees now. Recomputed at most twice a second.
 func _update_vision() -> void:
 	var cmd = W.command
 	var now := Time.get_ticks_msec()
@@ -427,19 +426,14 @@ func _update_vision() -> void:
 		var sq = o if o is Squad else o.squad
 		if o is Squad and sq.mounted:
 			return
-		if cmd.hover_point != null and cmd.mode in ["move", "hold", "assault", "bound", "clear"] and get_viewport().gui_get_hovered_control() == null:
-			eye = W.grid.ground(cmd.hover_point) + Vector3(0, 1.5, 0)
-			order = true
-		elif o is Squad and o.active_count() > 0:
+		# (the forecast from the point under the cursor is off: following the
+		# mouse it filled the screen with flickering wedges — playtest 29.11)
+		if o is Squad and o.active_count() > 0:
 			eye = W.grid.ground(o.center()) + Vector3(0, 1.5, 0)
 		elif o is Soldier and o.is_active():
 			eye = o.eye_point()
 	elif o is Vehicle and o.side == 0 and o.state != "destroyed":
-		if cmd.hover_point != null and cmd.mode in ["move", "assault"] and get_viewport().gui_get_hovered_control() == null:
-			eye = W.grid.ground(cmd.hover_point) + Vector3(0, 2.6, 0)
-			order = true
-		else:
-			eye = o.global_position + Vector3(0, 2.6, 0)
+		eye = o.global_position + Vector3(0, 2.6, 0)
 	if eye == null:
 		_vq = []
 		_vq_key = ""

@@ -135,23 +135,23 @@ msgstr "Recon: another counterattack wave!"
 msgid "Контратака противника"
 msgstr "Enemy counterattack"
 
-#: scripts/ai/enemy_ai.gd:721
+#: scripts/ai/enemy_ai.gd:733
 msgid "Ворожа %s"
 msgstr "Enemy %s"
 
-#: scripts/ai/enemy_ai.gd:792
+#: scripts/ai/enemy_ai.gd:804
 msgid "піхоту"
 msgstr "the infantry"
 
-#: scripts/ai/enemy_ai.gd:793
+#: scripts/ai/enemy_ai.gd:805
 msgid "УВАГА! Ворожий FPV-дрон заходить на %s!"
 msgstr "WARNING! Enemy FPV drone inbound on %s!"
 
-#: scripts/ai/enemy_ai.gd:830
+#: scripts/ai/enemy_ai.gd:842
 msgid "РЕР противника запеленгувала канал нашого дрона! Очікуйте вогневе ураження."
 msgstr "Enemy ELINT has located our drone's channel! Expect incoming fire."
 
-#: scripts/ai/enemy_ai.gd:906
+#: scripts/ai/enemy_ai.gd:918
 msgid "Увага! Вхідний мінометний вогонь противника!"
 msgstr "Warning! Incoming enemy mortar fire!"
 
@@ -1391,7 +1391,7 @@ msgstr "Help"
 msgid "Налаштування"
 msgstr "Settings"
 
-#: scripts/core/game.gd:441
+#: scripts/core/game.gd:446
 msgid "За планом"
 msgstr "As planned"
 
@@ -3835,23 +3835,23 @@ msgstr "%s ago"
 msgid "уражено"
 msgstr "hit"
 
-#: scripts/ui/markers.gd:540
+#: scripts/ui/markers.gd:534
 msgid "ПОДАВЛЕННЯ"
 msgstr "SUPPRESS"
 
-#: scripts/ui/markers.gd:543
+#: scripts/ui/markers.gd:537
 msgid " — рубіж"
 msgstr " — line"
 
-#: scripts/ui/markers.gd:545
+#: scripts/ui/markers.gd:539
 msgid " — зайняти будівлю"
 msgstr " — occupy the building"
 
-#: scripts/ui/markers.gd:547
+#: scripts/ui/markers.gd:541
 msgid "ЗАЧИСТКА БУДІВЛІ"
 msgstr "CLEAR THE BUILDING"
 
-#: scripts/ui/markers.gd:548
+#: scripts/ui/markers.gd:542
 msgid "  (ПКМ)"
 msgstr "  (RMB)"
 
@@ -4372,8 +4372,8 @@ msgid "Показувати, куди піде підрозділ і де ста
 msgstr "Show where a unit will go and where each soldier will stand"
 
 #: scripts/ui/settings_panel.gd:26
-msgid "Показувати, що бачить вибраний підрозділ (і що бачитиме з точки наказу)"
-msgstr "Show what the selected unit sees (and will see from the order point)"
+msgid "Показувати, що бачить вибраний підрозділ"
+msgstr "Show what the selected unit sees"
 
 #: scripts/ui/settings_panel.gd:28
 msgid "Швидкість камери"
@@ -4751,11 +4751,11 @@ msgstr "Got it"
 msgid "ПІДКАЗКА • "
 msgstr "HINT • "
 
-#: scripts/ui/ui_manager.gd:221
+#: scripts/ui/ui_manager.gd:226
 msgid "ПОЧАТИ НАВЧАННЯ  ▸"
 msgstr "START TRAINING  ▸"
 
-#: scripts/ui/ui_manager.gd:286
+#: scripts/ui/ui_manager.gd:291
 msgid "ЗАВАНТАЖЕННЯ МІСЦЕВОСТІ…"
 msgstr "LOADING THE TERRAIN…"
 
@@ -5066,6 +5066,10 @@ msgstr "Area 560×560 m under snow. In the south — our forest, then fields to 
 #: maps/village.tscn
 msgid "Район 260×260 м. Хутір на пологому підвищенні: два ряди хат уздовж головної вулиці, подвір'я з парканами й сараями, городи. Перед хутором ~80 м відкритого поля з вирвами. Захід: старий сад і городи — прихований підхід. Схід: неглибока балка до крайніх садиб. Дорога з півдня веде просто на перехрестя."
 msgstr "Area 260×260 m. A farmstead on a gentle rise: two rows of houses along the main street, yards with fences and sheds, gardens. ~80 m of open field with craters in front of the farmstead. West: an old orchard and gardens — a hidden approach. East: a shallow gully to the outermost houses. The road from the south leads straight to the crossroads."
+
+#: obsolete
+msgid "Показувати, що бачить вибраний підрозділ (і що бачитиме з точки наказу)"
+msgstr "Show what the selected unit sees (and will see from the order point)"
 
 #: obsolete
 msgid "Бій у сосновому лісі: огляд 20–35 м, засідки, траншеї й бліндажі під деревами, просіки для техніки, лісництво на поляні."
