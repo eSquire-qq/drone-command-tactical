@@ -749,6 +749,11 @@ func _update_selection() -> void:
 					var rs: String = _reason_tag(m).strip_edges() if o.threat_level() > 0 else ""
 					if m.fire_reason() == Loc.t("притиснутий"):
 						rs = ""   # the ▲▲ tag says it already
+					if m.psych_state() == Soldier.PS.SUPPRESSED and sup != "":
+						act = ""  # "pinned" as the state too would only repeat the ▲ / ▲▲ tag
+						if rs != "":
+							# with the reason on the line the tag keeps only its arrows
+							sup = " [color=#%s]%s[/color]" % [UIK.hex(UIK.INCAP if m.supp_level >= 3 else UIK.WOUND), "▲▲" if m.supp_level >= 3 else "▲"]
 					elif rs != "" and m.psych_state() == Soldier.PS.ALERT:
 						sup = ""  # "alert" is everybody in a fight: no room for it next to the reason
 					s +="[url=%d]%s%s %-9s[/url] %s%s %s%s\n" % [sel_meta.size() - 1, _rank(m), m.rdata["short"], m.uname, _health_tag(m), _ammo_tag(m),
