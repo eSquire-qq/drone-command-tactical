@@ -465,6 +465,9 @@ func end_mission(reason: String) -> void:
 	r["success"] = reason == "captured" or reason == "completed"
 	r["objective"] = objectives.primary_title()
 	r["objective_type"] = objectives.type()
+	if def.id == "recon" and reason == "completed" and not Game.is_test_run():
+		Game.settings["recon_done"] = true   # training step 2 (the menu marks it)
+		Game.save_settings()
 	r["held_s"] = hold_t
 	r["counter_waves"] = counter_sent
 	r["time"] = t

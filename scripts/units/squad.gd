@@ -19,6 +19,7 @@ var acting = null              # who took over command
 var pending_order = null       # an order given while there was no command: [type, pos, line_end]
 var _reassault_n := 0      # how many times an "assault finished" was turned back into clearing
 var clear_ext := 0       # times a clear order was extended along the trench
+var occupy_near = null   # {"p", "n"}: the place on the wall the player pointed at (for the next _occupy)
 var bld = null           # building of an "occupy" / "clear_bld" order
 var force_bound := false # "перебіжками": the assault machinery bounds even without contact
 var follow_v = null      # order "follow_veh": the vehicle to walk behind
@@ -264,6 +265,8 @@ func _update_resupply(delta: float) -> void:
 	for m in active_members():
 		if resup_men.size() >= AIConfig.RESUP_RUNNERS:
 			break
+		if m.escort != null:
+			continue   # taking a prisoner to the rear: the others do not wait for him
 		if resup_men.has(m) or not _resup_short(m, need_n):
 			continue
 		any_short = true
@@ -925,6 +928,58 @@ func formation_slots(pos: Vector3, dir: Vector3, count: int, line_end = null, sp
 	return slots
 
 
+## The slots of a player's order: near a trench the men line up along it,
+## otherwise the usual formation.
+func order_slots(pos: Vector3, dir: Vector3, count: int, line_end = null, spacing: float = 3.6) -> Array:
+	var slots := formation_slots(pos, dir, count, line_end, spacing)
+	if side != 0:
+		return slots
+	if line_end != null:
+		for i in slots.size():
+			var t = W.grid.snap_to_trench(slots[i], AIConfig.TRENCH_SNAP)
+			if t != null:
+				slots[i] = t
+		return slots
+	var c = W.grid.snap_to_trench(pos, AIConfig.TRENCH_SNAP)
+	if c == null:
+		return slots
+	var line := _trench_slots(c, count, AIConfig.TRENCH_STEP)
+	if line.size() < count:
+		line = _trench_slots(c, count, AIConfig.TRENCH_STEP_MIN)   # a short trench: closer together
+	for i in mini(line.size(), slots.size()):
+		slots[i] = line[i]
+	return slots
+
+
+## Places along the trench (and its branches) from c outwards.
+func _trench_slots(c: Vector3, count: int, step: float) -> Array:
+	var out: Array = [c]
+	var queue: Array = [c]
+	var seen := {Vector2i(roundi(c.x), roundi(c.z)): true}
+	var k := 0
+	while k < queue.size() and k < 400 and out.size() < count:
+		var p: Vector3 = queue[k]
+		k += 1
+		for off in [Vector3(1, 0, 0), Vector3(-1, 0, 0), Vector3(0, 0, 1), Vector3(0, 0, -1), Vector3(1, 0, 1), Vector3(1, 0, -1), Vector3(-1, 0, 1), Vector3(-1, 0, -1)]:
+			var q: Vector3 = p + off
+			var key := Vector2i(roundi(q.x), roundi(q.z))
+			if seen.has(key) or not W.grid.in_bounds(q.x, q.z):
+				continue
+			seen[key] = true
+			var s = W.grid.snap_to_trench(q, 1.3)
+			if s == null:
+				continue
+			queue.append(q)
+			var ok := true
+			for o in out:
+				if Vector2(o.x - s.x, o.z - s.z).length() < step:
+					ok = false
+					break
+			if ok and out.size() < count:
+				out.append(s)
+	return out
+
+
 ## Nearest recently known, still fighting enemy in the trench within 35 m of
 ## the squad (the clear order ends at the clicked point; he may have pulled
 ## back along the trench). null when there is none.
@@ -1019,11 +1074,12 @@ func issue_order(type: String, pos: Vector3, line_end = null) -> void:
 		if dir.dot(pos - c) < 0:
 			dir = -dir
 	order_dir = dir
-	var slots = formation_slots(pos, dir, act.size(), line_end, 4.0 if type == "retreat" else 3.6)
+	var slots = formation_slots(pos, dir, act.size(), line_end, 4.0) if type == "retreat" else order_slots(pos, dir, act.size(), line_end, 3.6)
 	if type == "hold":
 		var taken: Array = []
 		for i in slots.size():
-			var cp: Vector3 = W.grid.find_cover(slots[i], 4.0, nearest_threat(slots[i]), taken)
+			# a place in the trench is cover already: he stays where the player put him
+			var cp: Vector3 = slots[i] if side == 0 and W.grid.snap_to_trench(slots[i], 0.6) != null else W.grid.find_cover(slots[i], 4.0, nearest_threat(slots[i]), taken)
 			slots[i] = cp
 			taken.append(cp)
 	var right = Vector3(-dir.z, 0, dir.x)
@@ -1105,7 +1161,8 @@ func _occupy(b: Dictionary) -> void:
 		if m.post != null:
 			m.leave_post()   # a fresh choice for everybody
 	var thr := threat_points(b["center"], AIConfig.WIN_THREATS)
-	var posts := Buildings.pick_posts(b, act.size(), thr, _look_dir_point(b))
+	var posts := Buildings.pick_posts(b, act.size(), thr, _look_dir_point(b), occupy_near)
+	occupy_near = null
 	var inner: Array = b["interior"]
 	# the nearest free man to each post, the best posts first
 	var free: Array = act.duplicate()

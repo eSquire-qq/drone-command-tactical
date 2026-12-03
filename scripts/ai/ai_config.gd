@@ -261,6 +261,10 @@ const WIN_THREATS := 6           # this many nearest known enemies are taken int
 const WIN_REVIEW_T := 8.0        # how often the posts are reviewed while holding
 const WIN_SWITCH := 0.8          # a free post must be this much better to move a man there
 const WIN_SWITCH_MAX := 2        # men moved per review
+const WIN_NEAR_W := 0.25         # the player points at a wall: cost per metre from that point
+const TRENCH_SNAP := 3.0         # an order this close to a trench puts the men into it
+const TRENCH_STEP := 2.6         # ... this far apart along it
+const TRENCH_STEP_MIN := 1.5     # ... in a short trench
 const WIN_DIST_COST := 0.03      # per metre a man has to walk to a new window
 
 # ---------------------------------------------------------------- resupply from a vehicle

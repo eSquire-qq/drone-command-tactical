@@ -358,7 +358,9 @@ func _show_training() -> void:
 		Loc.t("  • шукати противника дроном і позначати цілі\n") +
 		Loc.t("  • викликати міномет і штурмувати позицію\n") +
 		Loc.t("  • евакуювати пораненого\n") +
-		Loc.t("  • зачищати окоп\n\n") +
+		Loc.t("  • зачищати окоп\n") +
+		Loc.t("  • бачити зону огляду, причину «не стріляє» й напрям обстрілу\n") +
+		Loc.t("  • поповнювати набої від машини\n\n") +
 		Loc.t("Кожен крок пояснює підказка вгорі екрана, кнопки, які треба натиснути, підсвічуються. ") +
 		Loc.t("Займає 10–15 хвилин.")) % a
 	side_box.add_child(t)
@@ -370,6 +372,20 @@ func _show_training() -> void:
 	b.custom_minimum_size.y = 48
 	b.add_theme_font_size_override("font_size", 20)
 	side_box.add_child(b)
+	# step 2: the short recon mission
+	side_box.add_child(HSeparator.new())
+	var t2 = UIK.rich(480)
+	t2.add_theme_font_size_override("normal_font_size", 16)
+	t2.text = Loc.t("[color=#%s]Крок 2 — «Сіра зона»[/color]: розвідка дроном під РЕБ противника. Знайти й підтвердити 6 позицій, не втративши єдиний дрон: тримати висоту й відстань, дивитися в зум, не висіти в зоні РЕБ. 5–15 хвилин.") % a
+	side_box.add_child(t2)
+	if Game.settings.get("recon_done", false):
+		side_box.add_child(UIK.label(Loc.t("✓ Крок 2 пройдено."), 15, UIK.GOOD))
+	var b2 = UIK.button(Loc.t("КРОК 2: РОЗВІДКА"), func():
+		Game.current_map = "recon"
+		_start(), 320)
+	b2.custom_minimum_size.y = 40
+	b2.add_theme_font_size_override("font_size", 18)
+	side_box.add_child(b2)
 
 
 func _show_controls() -> void:
@@ -389,7 +405,7 @@ func _show_controls() -> void:
 		["1 / 2 / 3 / 8", Loc.t("рух / штурм / утримувати / зачистка (окопу або будівлі)")],
 		["N / G / B", Loc.t("піхота: перебіжками / подавлення / за технікою")],
 		["V", Loc.t("техніка: лобом → бортом → кормою до противника → вільно")],
-		["4 5 6 7", Loc.t("відхід, висадка/посадка, дим, евакуація")],
+		["4 5 6 7 9", Loc.t("відхід, висадка/посадка, дим, евакуація, набої")],
 		[Loc.t("Z / X / C, далі ЛКМ"), Loc.t("міномет / FPV-дрон / димова завіса")],
 		["⚙ / F10", Loc.t("налаштування в бою (клавіші, камера)")],
 		["WASD / Q,E / PgUp,PgDn", Loc.t("політ дрона (з інерцією), поворот, висота")],
@@ -397,6 +413,7 @@ func _show_controls() -> void:
 		[Loc.t("Shift+колесо, СКМ"), Loc.t("висота дрона; поворот і нахил камери")],
 		["F / H / Tab", Loc.t("супровід / загальний огляд / наступний підрозділ")],
 		["Space, [ ]", Loc.t("тактична пауза, швидкість гри")],
+		["F1 / R", Loc.t("довідка в бою / радіожурнал")],
 	]
 	var s = ""
 	for r in rows:

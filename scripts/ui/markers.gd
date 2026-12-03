@@ -487,8 +487,8 @@ var _pv_key := ""
 var _pv_t := 0
 
 
-## Before the order: from each selected unit a dashed line to where it goes
-## and a mark where every man (or the vehicle) will stand — as in RTS games.
+## Before the order: a mark where every man (or the vehicle) will stand.
+## No line from the unit to the cursor: it got in the way (playtest 03.12).
 func _draw_preview(f: Font) -> void:
 	var cmd = W.command
 	if not bool(Game.settings.get("move_preview", true)) or cmd.selection.is_empty() or cmd.tool != "" or cmd.dragging:
@@ -500,7 +500,8 @@ func _draw_preview(f: Font) -> void:
 		le = cmd.hover_point
 	if gp == null:
 		return
-	var key := "%s|%s|%s|%d" % [cmd.mode, (gp as Vector3).snapped(Vector3.ONE * 0.5), le, cmd.selection.size()]
+	var wall = cmd.hover_wall["p"].snapped(Vector3.ONE * 0.5) if cmd.hover_wall != null else null
+	var key := "%s|%s|%s|%s|%s" % [cmd.mode, (gp as Vector3).snapped(Vector3.ONE * 0.5), le, wall, cmd.selection]
 	var now := Time.get_ticks_msec()
 	if key != _pv_key and now - _pv_t > 90:
 		_pv_key = key
@@ -509,20 +510,19 @@ func _draw_preview(f: Font) -> void:
 	var col: Color = {"move": UIK.FRIEND, "assault": UIK.ACCENT, "hold": UIK.GOOD, "clear": UIK.ACCENT, "bound": UIK.ACCENT,
 		"suppress": UIK.ALERT}.get(cmd.mode, UIK.FRIEND)
 	for d in _pv:
-		var a = _sp(d["from"] + Vector3(0, 0.3, 0))
-		var b = _sp(W.grid.ground(d["to"]) + Vector3(0, 0.3, 0))
 		if cmd.mode == "suppress":
+			var b = _sp(W.grid.ground(d["to"]) + Vector3(0, 0.3, 0))
 			if b != null:
 				draw_arc(b, 16.0, 0, TAU, 24, Color(col, 0.8), 1.5)
 				draw_line(b + Vector2(-22, 0), b + Vector2(22, 0), Color(col, 0.8), 1.0)
 				draw_line(b + Vector2(0, -22), b + Vector2(0, 22), Color(col, 0.8), 1.0)
-			if a != null and b != null:
-				draw_dashed_line(a, b, Color(col, 0.45), 1.0, 5.0)
 			continue
-		if a != null and b != null:
-			draw_dashed_line(a, b, Color(col, 0.55), 1.5, 7.0)
 		for sl in d["slots"]:
-			var p = _sp(sl + Vector3(0, 0.15, 0))
+			# in a trench the mark is drawn at ground level: on the floor it would
+			# look shifted onto the near edge
+			var mk: Vector3 = sl
+			mk.y = maxf(mk.y, W.grid.nat_at(sl.x, sl.z))
+			var p = _sp(mk + Vector3(0, 0.15, 0))
 			if p == null:
 				continue
 			if d["vehicle"]:

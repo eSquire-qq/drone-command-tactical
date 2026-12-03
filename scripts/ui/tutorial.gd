@@ -17,6 +17,14 @@ const HINTS_UK := {
 	"trench": ["БІЙ В ОКОПІ", "Режим 8 «Зачистка»: ПКМ по точці в окопі — бійці йдуть траншеєю колоною,\nза поворот спершу кидають гранату або прострілюють кут."],
 	"mines": ["МІННЕ ПОЛЕ", "Виявлені міни позначено червоними хрестиками; маршрути їх оминають.\nПротивник залишає проходи для себе — шукайте їх дроном."],
 	"prisoner": ["ПОЛОНЕНИЙ", "Оточений противник зі зламаною мораллю здається. Боєць конвоює його в тил —\nце підвищує оцінку операції."],
+	"vision": ["ЗОНА ОГЛЯДУ", "Синя зона на землі — те, що вибраний підрозділ бачить зі своєї позиції. Посадки, будинки, пагорби\nй окопи закривають огляд. Вимикається в налаштуваннях."],
+	"fire_state": ["ЧОМУ НЕ СТРІЛЯЄ", "«⊘ не бачить», «⊘ перезаряд.» — причина, чому боєць мовчить; «·240» — набої. Стрілка біля бійця —\nзвідки б'ють: червона — стрільця видно, жовта з «?» — відомий лише напрям."],
+	"ammo": ["НАБОЇ ЗАКІНЧУЮТЬСЯ", "З одним запасним магазином боєць береже набої. 9 — «НАБОЇ»: відділення йде до найближчої\nБМП / M113 по боєкомплект; на «Тримати» поруч із машиною бійці поповнюються самі."],
+	"drag": ["ВІДТЯГУЮТЬ ПОРАНЕНОГО", "Поранений лежав на виду в противника — двоє бійців тягнуть його в найближче укриття,\nпотім перша допомога. Поки тягнуть, вони не стріляють."],
+	"hold": ["УТРИМАННЯ ПОЗИЦІЇ", "Позицію взято, але противник контратакуватиме. Таймер угорі: утримайте зону до кінця.\nЗаймайте будинки й окоп з боку противника, поповніть набої, поки тихо. Без наших у зоні таймер стоїть."],
+	"depot": ["СКЛАД БОЄПРИПАСІВ", "Ціль рейду. Склад горить від FPV, ПТРК, РПГ чи близьких мін і вибухає — не стійте поруч.\nКоли довкола немає противника, бійці можуть підійти й підірвати його зарядом."],
+	"demo": ["ПІДРИВ", "Боєць закладає заряд. Вибух — через 20 с, відділення відходить саме. Так само можна\nпідірвати станцію РЕБ, біля якої FPV часто втрачає зв'язок."],
+	"recon_task": ["РОЗВІДКА ПОЗИЦІЙ", "Знайдіть і підтвердіть дроном усі позиції (лічильник угорі). Підтверджує лише чиста картинка:\nтримайтеся високо й далеко, наближайте зумом. Дрон один — у зоні РЕБ не висіть."],
 }
 static var HINTS = HINTS_UK   # the current language (Loc.localize_all)
 
@@ -134,6 +142,32 @@ func _watch() -> void:
 				break
 	if "spotted" in _seen() and W.time > 40.0:
 		trigger("support")
+	# the newer mechanics
+	var sel: Array = W.command.selection
+	if not sel.is_empty() and "select" in _seen():
+		trigger("vision")
+	var ty: String = W.mission.objectives.type()
+	if ty == "recon" and W.mission.def.objective.get("teams", false) and W.time > 3.0:
+		trigger("recon_task")
+	if W.mission.hold_phase:
+		trigger("hold")
+	for sq in W.mission.friendly_squads:
+		if not sq.drag.is_empty():
+			trigger("drag")
+		if sq.demo_charge != null:
+			trigger("demo")
+		if sq.selected and sq.threat_level() > 0 and sq.active_count() > 0:
+			for m in sq.active_members():
+				if m.fire_reason() != "":
+					trigger("fire_state")
+					break
+	for u in W.units:
+		if u.side == 0 and u.is_active() and u.ammo_low():
+			trigger("ammo")
+			break
+	for b in W.bunkers:
+		if b.kind == "depot" and b.ever_seen and not b.destroyed:
+			trigger("depot")
 
 
 func _show(key: String) -> void:
@@ -163,6 +197,10 @@ func _targets(key: String) -> Array:
 		"wounded": return [hud.cmd_buttons.get("evac")]
 		"ew": return [hud.tele_label]
 		"drone_lost": return [hud.bo_launch]
+		"vision", "fire_state": return [hud.sel_panel]
+		"ammo": return [hud.cmd_buttons.get("resupply")]
+		"hold", "recon_task": return [hud.obj_label]
+		"depot": return [hud.sup_buttons.get("fpv"), hud.sup_buttons.get("mortar")]
 	return []
 
 

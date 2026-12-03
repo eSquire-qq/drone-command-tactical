@@ -29,6 +29,7 @@ var max_zoom := 1.0
 var saw_pause := false
 var wounded = null
 var info_ok := false
+var supply_v = null
 
 
 func _ready() -> void:
@@ -115,80 +116,128 @@ func _hud():
 func _make_steps() -> void:
 	var A := Vector3(-14, 0, 52)
 	steps = [
-		{"title": Loc.t("КОМАНДИР ЧЕРЕЗ ДРОН"),
+		{"id": "intro", "title": Loc.t("КОМАНДИР ЧЕРЕЗ ДРОН"),
 			"text": Loc.t("Ви бачите бій очима розвідувального дрона «ОКО» і віддаєте накази. Бійці самі шукають укриття, обирають цілі й стріляють — ваша справа вирішувати, КУДИ і ЯК діяти.\nВідділення В-1 зараз висувається на вихідний рубіж."),
 			"info": true},
-		{"title": Loc.t("ПОЛІТ ДРОНА"),
+		{"id": "fly", "title": Loc.t("ПОЛІТ ДРОНА"),
 			"text": Loc.t("Клавіші W A S D — політ дрона. Дрон має інерцію і реагує не миттєво, як справжній.\nПролетіть трохи вперед, у бік поля."),
 			"check": func(): return Vector2(W.cam.cam.global_position.x - cam_start.x, W.cam.cam.global_position.z - cam_start.z).length() > 22.0,
 			"status": Loc.t("Очікую: пролетіть ~20 м")},
-		{"title": Loc.t("ПОВОРОТ"),
+		{"id": "turn", "title": Loc.t("ПОВОРОТ"),
 			"text": Loc.t("Q та E — поворот дрона, PgUp / PgDn — висота. Поверніть дрон, щоб оглянути місцевість."),
 			"check": func(): return absf(angle_difference(W.cam.yaw, yaw_start)) > 0.5,
 			"enter": func(): yaw_start = W.cam.yaw,
 			"status": Loc.t("Очікую: поверніть дрон на ~30°")},
-		{"title": Loc.t("ОПТИЧНИЙ ЗУМ"),
+		{"id": "zoom", "title": Loc.t("ОПТИЧНИЙ ЗУМ"),
 			"text": Loc.t("Колесо миші — оптичний зум до x10. Сам дрон при цьому лишається на місці: так можна роздивитися противника здалеку, не підлітаючи під його РЕБ і вогонь.\nНаблизьте зображення хоча б до x3."),
 			"check": func(): return max_zoom >= 3.0,
 			"status": Loc.t("Очікую: зум x3")},
-		{"title": Loc.t("ВИБІР ПІДРОЗДІЛУ"),
+		{"id": "select", "title": Loc.t("ВИБІР ПІДРОЗДІЛУ"),
 			"text": Loc.t("Клацніть лівою кнопкою по «В-1» у списку підрозділів зліва вгорі або по будь-якому бійцю на місцевості. Tab — перемикання між підрозділами."),
 			"targets": func(): return _hud().roster_buttons.values(),
 			"check": func(): return _squad() != null and _squad() in W.command.selection and not _squad().mounted and _squad().active_count() > 0,
 			"status": Loc.t("Очікую: вибране відділення В-1")},
-		{"title": Loc.t("НАКАЗ НА РУХ"),
+		{"id": "vision", "title": Loc.t("ЩО БАЧИТЬ ВІДДІЛЕННЯ"),
+			"text": Loc.t("Синя зона на землі навколо вибраного відділення — те, що бійці бачать зі своєї позиції. Посадки, будинки, пагорби й окопи закривають огляд: за ними противника не видно, і він не бачить вас.\nОбираючи місце для відділення, дивіться, чи видно звідти, куди треба стріляти. Зону можна вимкнути в налаштуваннях."),
+			"info": true},
+		{"id": "move", "title": Loc.t("НАКАЗ НА РУХ"),
 			"text": Loc.t("Режим «1 РУХ» уже ввімкнено. Клацніть ПРАВОЮ кнопкою по руїнах, позначених жовтим маркером «А», — відділення піде туди й займе укриття."),
 			"marker": A, "marker_text": Loc.t("А — РУЇНИ"),
 			"targets": func(): return [_hud().mode_buttons.get("move")],
 			"check": func(): return _squad() != null and _squad().order in ["move", "hold"] and Vector2(_squad().order_pos.x - A.x, _squad().order_pos.z - A.z).length() < 12.0,
 			"status": Loc.t("Очікую: наказ на рух до точки А")},
-		{"title": Loc.t("ТАКТИЧНА ПАУЗА"),
+		{"id": "pause", "title": Loc.t("ТАКТИЧНА ПАУЗА"),
 			"text": Loc.t("Пробіл — тактична пауза. На паузі можна спокійно оглянути поле бою й віддати накази, час стоїть.\nПоставте гру на паузу, а потім зніміть її."),
 			"targets": func(): return [_hud().pause_btn],
 			"enter": func(): saw_pause = false,
 			"check": func(): return saw_pause and not get_tree().paused,
 			"status": Loc.t("Очікую: пауза → продовжити")},
-		{"title": Loc.t("ВИХІД НА РУБІЖ"),
+		{"id": "reach", "title": Loc.t("ВИХІД НА РУБІЖ"),
 			"text": Loc.t("Поки відділення рухається, час можна прискорити кнопкою «x1 / x2». Дочекайтеся, поки бійці зайдуть у руїни."),
 			"marker": A, "marker_text": Loc.t("А — РУЇНИ"),
 			"targets": func(): return [_hud().speed_btn],
 			"check": func(): return _squad() != null and Vector2(_squad().center().x - A.x, _squad().center().z - A.z).length() < 11.0,
 			"status": Loc.t("Очікую: відділення в точці А")},
-		{"title": Loc.t("РОЗВІДКА"),
+		{"id": "recon", "title": Loc.t("РОЗВІДКА"),
 			"text": Loc.t("Попереду, приблизно за 80 м на північ, має бути пост противника. Пролетіть дроном уперед і роздивіться поле в зум. Противник замаскований — поки він не стріляє, його важко помітити.\nВиявлений противник позначається червоним ромбом."),
 			"check": func(): return _team_seen(Loc.t("Пост")) or _team_down(Loc.t("Пост")),
 			"status": Loc.t("Очікую: противника виявлено")},
-		{"title": Loc.t("ПОЗНАЧИТИ ЦІЛЬ"),
+		{"id": "mark", "title": Loc.t("ПОЗНАЧИТИ ЦІЛЬ"),
 			"text": Loc.t("Клацніть ПРАВОЮ кнопкою по червоному ромбу — ціль буде позначено. Бійці й техніка обстрілюють позначені цілі в першу чергу, а FPV-дрон б'є саме по них."),
 			"check": func(): return _any_marked() or _team_down(Loc.t("Пост")),
 			"status": Loc.t("Очікую: ціль позначено (ПКМ)")},
-		{"title": Loc.t("МІНОМЕТ"),
+		{"id": "fire_state", "title": Loc.t("ЧОМУ НЕ СТРІЛЯЄ"),
+			"text": Loc.t("Список бійців зліва внизу: «·240» — скільки набоїв лишилося, «⊘ не бачить» — чому боєць мовчить (немає видимості, перезаряджає, притиснутий, береже набої).\nБіля вибраних бійців під обстрілом — стрілка, звідки б'ють: червона — стрільця видно, жовта з «?» — відомий лише напрям."),
+			"targets": func(): return [_hud().sel_panel],
+			"info": true},
+		{"id": "mortar", "title": Loc.t("МІНОМЕТ"),
 			"text": Loc.t("Натисніть Z (або кнопку «МІНОМЕТ» внизу), потім клацніть лівою кнопкою по посту. Міни летять ~12 с і лягають з розкидом — не викликайте вогонь ближче 40 м до своїх."),
 			"targets": func(): return [_hud().sup_buttons.get("mortar")],
 			"check": func(): return int(W.mission.support_used.get("mortar", 0)) > 0 or _team_down(Loc.t("Пост")),
 			"status": Loc.t("Очікую: виклик міномета")},
-		{"title": Loc.t("ШТУРМ"),
+		{"id": "assault", "title": Loc.t("ШТУРМ"),
 			"text": Loc.t("Виберіть В-1, увімкніть «2 ШТУРМ» і клацніть ПРАВОЮ кнопкою по посту. Відділення піде перебіжками: одна група прикриває вогнем, друга біжить. Перед відкритим полем можна поставити дим — «6 ДИМ» або C."),
 			"marker": Vector3(13, 0, -34), "marker_text": "ПОСТ",
 			"targets": func(): return [_hud().mode_buttons.get("assault"), _hud().cmd_buttons.get("smoke")],
 			"check": func(): return _team_down(Loc.t("Пост")),
 			"status": Loc.t("Очікую: пост знищено або взято")},
-		{"title": Loc.t("ПОРАНЕНИЙ"),
-			"text": Loc.t("Снайпер! Один із бійців важко поранений (помаранчевий хрест і таймер). Медик відділення надасть першу допомогу, але врятує лише евакуація.\nКлацніть по пораненому, потім натисніть 7 або «ЕВАКУАЦІЯ»."),
+		{"id": "wounded", "title": Loc.t("ПОРАНЕНИЙ"),
+			"text": Loc.t("Снайпер! Один із бійців важко поранений (помаранчевий хрест і таймер). Якщо він лежить на виду в противника, двоє товаришів самі відтягнуть його в укриття; медик надасть першу допомогу, але врятує лише евакуація.\nКлацніть по пораненому, потім натисніть 7 або «ЕВАКУАЦІЯ»."),
 			"enter": func(): _wound_someone(),
 			"targets": func(): return [_hud().cmd_buttons.get("evac")],
 			"check": func(): return wounded == null or not is_instance_valid(wounded) or wounded.evac_marked or wounded.evacuated,
 			"status": Loc.t("Очікую: евакуацію викликано")},
-		{"title": Loc.t("ЗАЧИСТКА ОКОПУ"),
+		{"id": "clear", "title": Loc.t("ЗАЧИСТКА ОКОПУ"),
 			"text": Loc.t("Біля північної посадки — короткий окоп з двома бійцями противника. Виберіть В-1, увімкніть «8 ЗАЧИСТКА» і клацніть ПРАВОЮ кнопкою по окопу. Бійці зайдуть у траншею колоною і за кожен ріг спершу кинуть гранату."),
 			"marker": Vector3(-42, 0, -68), "marker_text": Loc.t("ОКОП"),
 			"targets": func(): return [_hud().mode_buttons.get("clear")],
 			"check": func(): return _team_down(Loc.t("Окоп")),
 			"status": Loc.t("Очікую: окоп зачищено")},
-		{"title": Loc.t("НАВЧАННЯ ЗАВЕРШЕНО"),
-			"text": Loc.t("Ви вмієте все головне. Ще кілька порад:\n• Ctrl+клік або подвійний клік — окремий боєць; рамка мишею — кілька.\n• F — дрон супроводжує вибраних, H — загальний огляд.\n• У бою бережіть людей: у кампанії загиблі вибувають назавжди, а поранені пропускають наступний бій."),
+		{"id": "ammo", "title": Loc.t("НАБОЇ"),
+			"text": Loc.t("Бій з'їв набої: у списку бійців «·» стало менше, а з одним запасним магазином боєць береже набої й стріляє короткими чергами. До вас під'їхала M113 із запасом.\nВиберіть В-1 і натисніть 9 або «НАБОЇ» — відділення піде до машини й поповниться. Якщо відділення стоїть на «Тримати» поруч із БМП чи M113, бійці ходять по набої самі."),
+			"enter": func(): _bring_supply(),
+			"targets": func(): return [_hud().cmd_buttons.get("resupply")],
+			"check": func(): return _squad_full(),
+			"status": Loc.t("Очікую: набої поповнено")},
+		{"id": "finish", "title": Loc.t("НАВЧАННЯ ЗАВЕРШЕНО"),
+			"text": Loc.t("Ви вмієте все головне. Ще кілька порад:\n• Ctrl+клік або подвійний клік — окремий боєць; рамка мишею — кілька.\n• F — дрон супроводжує вибраних, H — загальний огляд, F1 — усі клавіші.\n• У бою бережіть людей: у кампанії загиблі вибувають назавжди, а поранені пропускають наступний бій.\nДругий крок навчання — «Сіра зона»: розвідка дроном під РЕБ противника (меню «Навчання»)."),
 			"info": true, "finish": true},
 	]
+
+
+## The ammunition step: the fight has eaten into the magazines (each man has
+## at least three to take), and an M113 with a stock drives up behind the squad.
+func _bring_supply() -> void:
+	var sq = _squad()
+	if sq == null:
+		return
+	for m in sq.active_members():
+		if m.mags_start > 0:
+			m.mags_left = mini(m.mags_left, maxi(1, m.mags_start - 3))
+	if supply_v != null and is_instance_valid(supply_v):
+		return
+	var v = Vehicle.new()
+	W.mission.add_child(v)
+	v.setup("m113", 0, Loc.t("M113 «22»"))
+	v.global_position = W.grid.free_point(W.mission.def.player_entry, true)
+	v.visible = true
+	W.vehicles.append(v)
+	W.mission.friendly_vehicles.append(v)
+	v.order_move(W.grid.free_point(sq.center() + Vector3(0, 0, 24), true))
+	supply_v = v
+	Events.msg(Loc.t("M113 «22» з боєкомплектом підходить до В-1."), "info")
+
+
+## Every man of the squad has all his magazines back.
+func _squad_full() -> bool:
+	var sq = _squad()
+	if sq == null or sq.active_count() == 0:
+		return true
+	for m in sq.active_members():
+		# a man away with a prisoner is not waited for
+		if m.escort == null and m.mags_start > 0 and m.mags_left < m.mags_start:
+			return false
+	return true
 
 
 func _any_marked() -> bool:

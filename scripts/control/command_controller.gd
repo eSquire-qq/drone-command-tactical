@@ -69,6 +69,40 @@ func ground_at(mp: Vector2):
 	return W.grid.raycast(c.project_ray_origin(mp), c.project_ray_normal(mp))
 
 
+## Where an order at the cursor goes. Over a building it is that building (the
+## ground behind a tall block is not what the player points at); `hover_wall`
+## then holds the place on its wall.
+func aim_at(mp: Vector2):
+	hover_wall = null
+	var gp = ground_at(mp)
+	var c = cam()
+	if c == null or W.map == null or W.grid == null:
+		return gp
+	var from: Vector3 = c.project_ray_origin(mp)
+	var dir: Vector3 = c.project_ray_normal(mp)
+	var hit = Buildings.ray_hit(from, dir, from.distance_to(gp) if gp != null else 900.0)
+	if hit == null:
+		return gp
+	var b: Dictionary = hit["b"]
+	var flat: Vector3 = hit["p"] - (hit["n"] as Vector3) * 1.2
+	var g: Vector3 = W.grid.ground(Vector3(flat.x, 0, flat.z))
+	var at = Buildings.at(g)
+	if at == null or at["id"] != b["id"]:
+		g = b["center"]
+	hover_wall = {"p": hit["p"], "n": hit["n"], "gp": g, "id": b["id"]}
+	return g
+
+
+## The place on the wall for a unit ordered to p (several units spread out).
+func _wall_near(p: Vector3):
+	if hover_wall == null:
+		return null
+	var b = Buildings.at(p)
+	if b == null or b["id"] != hover_wall["id"]:
+		return null
+	return {"p": hover_wall["p"] + (p - hover_wall["gp"]), "n": hover_wall["n"]}
+
+
 func pick(mp: Vector2, want_enemy: bool = false):
 	var best = null
 	var best_d = 22.0
@@ -130,6 +164,7 @@ func pick(mp: Vector2, want_enemy: bool = false):
 var rmb_down := false
 var rmb_start := Vector2.ZERO
 var rmb_drag := false
+var hover_wall = null    # {"p", "n", "gp", "id"} when the cursor is on a building (aim_at)
 var rline_start = null   # ground point where a right-drag (line order) began
 
 
@@ -159,7 +194,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				rmb_down = true
 				rmb_drag = false
 				rmb_start = mb.position
-				rline_start = ground_at(mb.position) if not selection.is_empty() and tool == "" else null
+				rline_start = aim_at(mb.position) if not selection.is_empty() and tool == "" else null
 			elif rmb_down:
 				_rmb_release(mb.position, mb.shift_pressed)
 	elif event is InputEventKey and event.pressed and not event.echo:
@@ -182,7 +217,11 @@ func _input(event: InputEvent) -> void:
 
 
 func _motion(mp: Vector2) -> void:
-	hover_point = ground_at(mp)
+	if tool == "":
+		hover_point = aim_at(mp)
+	else:
+		hover_wall = null
+		hover_point = ground_at(mp)
 	if lmb_down and drag_start.distance_to(mp) > 8.0:
 		dragging = true
 		box_rect = Rect2(drag_start, Vector2.ZERO).expand(mp)
@@ -203,7 +242,8 @@ func _lmb_release(mp: Vector2, shift: bool) -> void:
 func _rmb_release(mp: Vector2, shift: bool) -> void:
 	rmb_down = false
 	if rmb_drag and rline_start != null:
-		var end = ground_at(mp)
+		var end = aim_at(mp)
+		hover_wall = null   # a line order: no single place on a wall
 		if end != null:
 			_order_line(rline_start, end)
 			_after_order(shift)
@@ -244,7 +284,7 @@ func _right_click_rts(mp: Vector2, shift: bool) -> void:
 		return
 	if selection.is_empty():
 		return
-	var gp = ground_at(mp)
+	var gp = aim_at(mp)
 	if gp == null:
 		return
 	_order_at(gp)
@@ -406,6 +446,14 @@ func _box_select(r: Rect2, shift: bool, individuals: bool = false) -> void:
 
 
 func _set_selection(s: Array) -> void:
+	# an order mode belongs to the unit it was chosen for: another unit starts
+	# with «рух» (adding to the selection and the setting keep it)
+	var added := not selection.is_empty()
+	for o in selection:
+		if not s.has(o):
+			added = false
+	if not added and not bool(Game.settings.get("sticky_mode", false)):
+		mode = "move"
 	for o in selection:
 		_mark_selected(o, false)
 	selection = s
@@ -525,7 +573,9 @@ func _order_one(o, p: Vector3, line_end) -> void:
 		if mode == "suppress":
 			o.order_suppress(p)
 		else:
+			o.occupy_near = _wall_near(p) if line_end == null else null
 			o.issue_order(mode, p, line_end)
+			o.occupy_near = null
 	elif o is Vehicle:
 		if o.state == "destroyed":
 			return
@@ -559,12 +609,12 @@ func _order_soldiers(list: Array, p: Vector3, line_end) -> void:
 	var dir = p - c
 	dir.y = 0.0
 	dir = dir.normalized() if dir.length() > 0.5 else Vector3(0, 0, -1)
-	var slots: Array = act[0].squad.formation_slots(p, dir, act.size(), line_end, 3.2)
+	var slots: Array = act[0].squad.order_slots(p, dir, act.size(), line_end, 3.2)
 	var taken: Array = []
 	for i in act.size():
 		var u = act[i]
 		var sp: Vector3 = slots[i]
-		if mode == "hold":
+		if mode == "hold" and W.grid.snap_to_trench(sp, 0.6) == null:
 			sp = W.grid.find_cover(sp, 4.0, u.squad.nearest_threat(sp), taken)
 			taken.append(sp)
 		u.solo = mode
@@ -678,18 +728,18 @@ func _preview_one(o, p: Vector3, line_end) -> Dictionary:
 	if mode == "suppress":
 		return d
 	var b = Buildings.at(p)
-	if b != null:
+	if b != null and o is Squad:
 		# the preview runs every frame: facing only, the line-of-sight check is
 		# left to the order itself
 		var sq = list[0].squad
-		for w in Buildings.pick_posts(b, list.size(), [], sq._look_dir_point(b) if sq else b["center"]):
+		for w in Buildings.pick_posts(b, list.size(), [], sq._look_dir_point(b) if sq else b["center"], _wall_near(p) if line_end == null else null, sq):
 			d["slots"].append(w["post"])
 		return d
 	var dir := p - from
 	dir.y = 0.0
 	dir = dir.normalized() if dir.length() > 0.5 else Vector3(0, 0, -1)
 	var sq = o if o is Squad else list[0].squad
-	d["slots"] = sq.formation_slots(p, dir, list.size(), line_end, 3.6)
+	d["slots"] = sq.order_slots(p, dir, list.size(), line_end, 3.6 if o is Squad else 3.2)
 	return d
 
 

@@ -98,6 +98,11 @@ func _process(_d: float) -> void:
 			_vision(t)
 		"firestate":
 			_firestate(t)
+		"aim":
+			if not _am_busy:
+				_am_busy = true
+				await _aim(t)
+				_am_busy = false
 
 
 func _setup() -> void:
@@ -1976,3 +1981,109 @@ func _firestate(t: float) -> void:
 
 
 var _ct_ok := false
+
+
+# ------------------------------------------------------------------ aiming an order (playtest 03.12)
+## Pointing at a wall puts the men at the windows there, pointing at a trench
+## puts them into it, the order mode does not follow to another unit — and the
+## men get exactly the places that were shown.
+var _am_ok := true
+var _am_busy := false
+var _am_todo: Array = []
+
+
+func _aim_check(ok: bool, what: String) -> void:
+	_am_ok = _am_ok and ok
+	print("[AITEST] AIM %s: %s" % ["ok" if ok else "FAIL", what])
+
+
+func _aim(t: float) -> void:
+	var sq = W.mission.friendly_squads[0]
+	var cmd = W.command
+	if W.ew:
+		W.ew.immune = true
+	if stage == 0 and t > 3.0:
+		stage = 1
+		_am_todo = []
+		var sticky: bool = Game.settings.get("sticky_mode", false)
+		Game.settings["sticky_mode"] = false
+		cmd.select_object(sq)
+		cmd.set_mode("hold")
+		cmd.select_object(W.mission.friendly_vehicles[0])
+		_aim_check(cmd.mode == "move", "another unit starts with mode «%s»" % cmd.mode)
+		Game.settings["sticky_mode"] = sticky
+		cmd.select_object(sq)
+		cmd.mode = "hold"
+		var big = null
+		for b in W.map.buildings:
+			if not b["windows"].is_empty() and (big == null or b["windows"].size() > big["windows"].size()):
+				big = b
+		if big != null and big["floors"] > 1:
+			_am_todo.append(["left", big, -0.3])
+			_am_todo.append(["right", big, 0.3])
+		# the trench with the most points: a short one does not hold a squad
+		var long = null
+		for tr in W.map.def.trenches:
+			if long == null or tr.size() > long.size():
+				long = tr
+		if long != null:
+			_am_todo.append(["trench", long, 0.0])
+	elif stage == 1:
+		if _am_todo.is_empty():
+			print("[AITEST] RESULT aim: %s" % ("ok" if _am_ok else "FAIL"))
+			get_tree().quit()
+			return
+		var job: Array = _am_todo.pop_front()
+		var look: Vector3
+		if job[0] == "trench":
+			var pl: PackedVector2Array = job[1]
+			look = W.grid.ground(Vector3(pl[pl.size() / 2].x, 0, pl[pl.size() / 2].y))
+			W.cam.teleport_view(look, 45.0, 60.0, 0.0)
+		else:
+			var b: Dictionary = job[1]
+			# the long wall, a third of the way from its end, third floor
+			var basis := Basis(Vector3.UP, float(b["rot"]))
+			var along: Vector3 = basis.x * b["size"].x if b["size"].x > b["size"].y else basis.z * b["size"].y
+			var n: Vector3 = basis.z if b["size"].x > b["size"].y else basis.x
+			var wide: float = minf(b["size"].x, b["size"].y)
+			look = b["center"] + along * float(job[2]) + n * wide * 0.5 + Vector3(0, 5.0, 0)
+			W.cam.teleport_view(look, 60.0, 30.0, atan2(n.x, n.z))
+		await get_tree().process_frame
+		var mp: Vector2 = cmd.cam().unproject_position(look)
+		cmd._motion(mp)
+		cmd.hover_point = cmd.aim_at(mp)
+		var shown: Array = cmd.preview(cmd.hover_point)[0]["slots"]
+		if job[0] == "trench":
+			var inside := 0
+			for s in shown:
+				if W.grid.snap_to_trench(s, 0.6) != null:
+					inside += 1
+			_aim_check(inside == shown.size(), "%d of %d places in the trench" % [inside, shown.size()])
+		else:
+			var far := 0.0
+			var cols := {}
+			for s in shown:
+				far = maxf(far, (s as Vector3).distance_to(look))
+				cols[Vector2i(roundi(s.x), roundi(s.z))] = true
+			_aim_check(cmd.hover_wall != null and cmd.hover_wall["id"] == job[1]["id"], "the cursor is on the block")
+			_aim_check(shown.size() == sq.active_count() and far < 22.0, "%s: %d windows, the farthest %.0f m from the cursor" % [job[0], shown.size(), far])
+			_aim_check(cols.size() >= 4, "%s: %d different columns" % [job[0], cols.size()])
+		if DisplayServer.get_name() != "headless":
+			for i in 12:
+				cmd._motion(mp)
+				await get_tree().process_frame
+			var pth := ProjectSettings.globalize_path("user://aim_%s_%s.png" % [W.mission.def.id, job[0]])
+			get_viewport().get_texture().get_image().save_png(pth)
+			print("[AITEST] SHOT ", pth)
+		# the drone may have drifted meanwhile: what is shown right now
+		var at = cmd.aim_at(mp)
+		shown = cmd.preview(at)[0]["slots"]
+		cmd._order_at(at)
+		var got := 0
+		for s in shown:
+			for m in sq.active_members():
+				var place: Vector3 = m.post_pending["post"] if job[0] != "trench" and m.post_pending != null else m.slot
+				if place.distance_to(s) < 0.3:
+					got += 1
+					break
+		_aim_check(got == shown.size(), "%s: %d of %d shown places given out" % [job[0], got, shown.size()])

@@ -711,7 +711,8 @@ func _reg_building(res: Dictionary, center: Vector3, basis: Basis, rot: float, s
 	var fh: float = float(res.get("floor_h", 0.0))
 	var kind := "shed" if res.get("windows", []).is_empty() else ("block" if fh > 0.0 else "house")
 	var b := {"id": id, "kind": kind, "center": grid.ground(center), "rot": rot,
-		"size": sz, "roof": res.get("roof", true), "windows": [], "doors": [], "interior": [], "cells": [], "floors": 1}
+		"size": sz, "roof": res.get("roof", true), "windows": [], "doors": [], "interior": [], "cells": [], "floors": 1,
+		"floor_h": fh if fh > 0.0 else 2.8}
 	for w in res.get("windows", []):
 		var c: Vector2 = w[0]
 		var n: Vector2 = w[1]

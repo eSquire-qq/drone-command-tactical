@@ -2527,43 +2527,43 @@ msgstr ""
 msgid "УТРИМАННЯ: ще %s"
 msgstr ""
 
-#: scripts/mission/mission_manager.gd:546
+#: scripts/mission/mission_manager.gd:549
 msgid "НЕЗАДОВІЛЬНО"
 msgstr ""
 
-#: scripts/mission/mission_manager.gd:548
+#: scripts/mission/mission_manager.gd:551
 msgid "ВІДМІННО"
 msgstr ""
 
-#: scripts/mission/mission_manager.gd:550
+#: scripts/mission/mission_manager.gd:553
 msgid "ДОБРЕ"
 msgstr ""
 
-#: scripts/mission/mission_manager.gd:552
+#: scripts/mission/mission_manager.gd:555
 msgid "ЗАДОВІЛЬНО"
 msgstr ""
 
-#: scripts/mission/mission_manager.gd:590
+#: scripts/mission/mission_manager.gd:593
 msgid "Позицію захоплено"
 msgstr ""
 
-#: scripts/mission/mission_manager.gd:590
+#: scripts/mission/mission_manager.gd:593
 msgid "Завдання виконано"
 msgstr ""
 
-#: scripts/mission/mission_manager.gd:590
+#: scripts/mission/mission_manager.gd:593
 msgid "Підрозділи втратили боєздатність"
 msgstr ""
 
-#: scripts/mission/mission_manager.gd:591
+#: scripts/mission/mission_manager.gd:594
 msgid "Час вичерпано"
 msgstr ""
 
-#: scripts/mission/mission_manager.gd:591
+#: scripts/mission/mission_manager.gd:594
 msgid "Операцію припинено"
 msgstr ""
 
-#: scripts/mission/mission_manager.gd:591
+#: scripts/mission/mission_manager.gd:594
 msgid "Дрон втрачено"
 msgstr ""
 
@@ -2856,590 +2856,598 @@ msgid "           Техніка: 1 рух · 2 штурм · G подавлен
 msgstr ""
 
 #: scripts/ui/hud.gd:220
-msgid "           Режим наказу діє на один наказ (Shift — залишити); клавіші й камера — ⚙ / F10\n"
+msgid "           9 набої — відділення йде до найближчої БМП / M113 по боєкомплект\n"
 msgstr ""
 
 #: scripts/ui/hud.gd:221
-msgid "[color=#%s]Підтримка[/color]  Z міномет · X FPV · C димова завіса, далі ЛКМ по цілі (ПКМ — скасувати)\n"
+msgid "           Режим наказу діє на один наказ (Shift — залишити); клавіші й камера — ⚙ / F10\n"
 msgstr ""
 
 #: scripts/ui/hud.gd:222
-msgid "[color=#%s]Зв'язок[/color]    R — радіожурнал (доповіді надходять із затримкою; під РЕБ — уривками)\n"
+msgid "[color=#%s]Підтримка[/color]  Z міномет · X FPV · C димова завіса, далі ЛКМ по цілі (ПКМ — скасувати)\n"
 msgstr ""
 
 #: scripts/ui/hud.gd:223
+msgid "[color=#%s]Зв'язок[/color]    R — радіожурнал (доповіді надходять із затримкою; під РЕБ — уривками)\n"
+msgstr ""
+
+#: scripts/ui/hud.gd:224
+msgid "[color=#%s]Позначки[/color]   синя зона — що бачить вибраний; ⊘ — чому не стріляє; стрілка — звідки б'ють (жовта «?» — лише напрям)\n"
+msgstr ""
+
+#: scripts/ui/hud.gd:225
 msgid "[color=#%s]Час[/color]        Space — тактична пауза, [ / ] — швидкість"
 msgstr ""
 
-#: scripts/ui/hud.gd:249
+#: scripts/ui/hud.gd:251
 msgid "ПІХОТА  —  наказ: ПКМ по місцевості"
 msgstr ""
 
-#: scripts/ui/hud.gd:251
+#: scripts/ui/hud.gd:253
 msgid "РУХ"
 msgstr ""
 
-#: scripts/ui/hud.gd:251
+#: scripts/ui/hud.gd:253
 msgid "Переміщення в точку. ПКМ із протягуванням — рубіж із напрямком."
 msgstr ""
 
-#: scripts/ui/hud.gd:252
+#: scripts/ui/hud.gd:254
 msgid "ШТУРМ"
 msgstr ""
 
-#: scripts/ui/hud.gd:252
+#: scripts/ui/hud.gd:254
 msgid "Висування перебіжками з вогневим прикриттям; по будинку — зачистка будівлі"
 msgstr ""
 
-#: scripts/ui/hud.gd:253
+#: scripts/ui/hud.gd:255
 msgid "ТРИМАТИ"
 msgstr ""
 
-#: scripts/ui/hud.gd:253
+#: scripts/ui/hud.gd:255
 msgid "Зайняти укриття в точці та вести вогонь; по будинку — зайняти будівлю"
 msgstr ""
 
-#: scripts/ui/hud.gd:254
+#: scripts/ui/hud.gd:256
 msgid "ЗАЧИСТКА"
 msgstr ""
 
-#: scripts/ui/hud.gd:254
+#: scripts/ui/hud.gd:256
 msgid "Зачистити окоп до точки або будівлю"
 msgstr ""
 
-#: scripts/ui/hud.gd:255
+#: scripts/ui/hud.gd:257
 msgid "ПЕРЕБІЖКИ"
 msgstr ""
 
-#: scripts/ui/hud.gd:255
+#: scripts/ui/hud.gd:257
 msgid "Рух перебіжками: одна підгрупа біжить ~12 м, друга прикриває вогнем, далі навпаки"
 msgstr ""
 
-#: scripts/ui/hud.gd:256
+#: scripts/ui/hud.gd:258
 msgid "ПОДАВЛ."
 msgstr ""
 
-#: scripts/ui/hud.gd:256
+#: scripts/ui/hud.gd:258
 msgid "Вогонь на подавлення по точці ~30 с (де противник або може бути)"
 msgstr ""
 
-#: scripts/ui/hud.gd:262
+#: scripts/ui/hud.gd:264
 msgid "ЗА ТЕХН."
 msgstr ""
 
-#: scripts/ui/hud.gd:262
+#: scripts/ui/hud.gd:264
 msgid "Рух двома колонами за машиною: техніка прикриває піхоту й тримає її крок. Виберіть відділення (і машину)"
 msgstr ""
 
-#: scripts/ui/hud.gd:263
+#: scripts/ui/hud.gd:265
 msgid "ВІДХІД"
 msgstr ""
 
-#: scripts/ui/hud.gd:263
+#: scripts/ui/hud.gd:265
 msgid "Відійти до району збору"
 msgstr ""
 
-#: scripts/ui/hud.gd:264
+#: scripts/ui/hud.gd:266
 msgid "ВИСАДКА@кнопка"
 msgstr ""
 
-#: scripts/ui/hud.gd:264
+#: scripts/ui/hud.gd:266
 msgid "Висадка / посадка десанту"
 msgstr ""
 
-#: scripts/ui/hud.gd:265
+#: scripts/ui/hud.gd:267
 msgid "ДИМ"
 msgstr ""
 
-#: scripts/ui/hud.gd:265
+#: scripts/ui/hud.gd:267
 msgid "Відділення ставить димову завісу ручними гранатами"
 msgstr ""
 
-#: scripts/ui/hud.gd:266
+#: scripts/ui/hud.gd:268
 msgid "ЕВАКУАЦІЯ@кнопка"
 msgstr ""
 
-#: scripts/ui/hud.gd:266
+#: scripts/ui/hud.gd:268
 msgid "Викликати евакуацію поранених вибраного підрозділу"
 msgstr ""
 
-#: scripts/ui/hud.gd:267
+#: scripts/ui/hud.gd:269
 msgid "НАБОЇ"
 msgstr ""
 
-#: scripts/ui/hud.gd:267
+#: scripts/ui/hud.gd:269
 msgid "Відділення йде до найближчої нашої БМП / M113 і поповнює магазини й гранати з її запасу. На «Тримати» біля машини поповнюються самі"
 msgstr ""
 
-#: scripts/ui/hud.gd:274
+#: scripts/ui/hud.gd:276
 msgid "ТЕХНІКА  —  наказ: ПКМ по місцевості"
 msgstr ""
 
-#: scripts/ui/hud.gd:276
+#: scripts/ui/hud.gd:278
 msgid "Переміщення в точку"
 msgstr ""
 
-#: scripts/ui/hud.gd:277
+#: scripts/ui/hud.gd:279
 msgid "Повільне висування з вогнем на ходу, без відходу після влучання"
 msgstr ""
 
-#: scripts/ui/hud.gd:278
+#: scripts/ui/hud.gd:280
 msgid "Вогонь на подавлення по точці ~30 с"
 msgstr ""
 
-#: scripts/ui/hud.gd:284
+#: scripts/ui/hud.gd:286
 msgid "ЛОБОМ"
 msgstr ""
 
-#: scripts/ui/hud.gd:284
+#: scripts/ui/hud.gd:286
 msgid "Тримати лобову броню до противника (найміцніша)"
 msgstr ""
 
-#: scripts/ui/hud.gd:285
+#: scripts/ui/hud.gd:287
 msgid "БОРТОМ"
 msgstr ""
 
-#: scripts/ui/hud.gd:285
+#: scripts/ui/hud.gd:287
 msgid "Стати бортом до противника (напр., щоб прикрити піхоту за машиною) — борт уразливіший"
 msgstr ""
 
-#: scripts/ui/hud.gd:286
+#: scripts/ui/hud.gd:288
 msgid "КОРМОЮ"
 msgstr ""
 
-#: scripts/ui/hud.gd:286
+#: scripts/ui/hud.gd:288
 msgid "Стати кормою до противника (десант виходить з кормових дверей у бік від вогню) — корма найслабша"
 msgstr ""
 
-#: scripts/ui/hud.gd:287
+#: scripts/ui/hud.gd:289
 msgid ". Ще раз — вільно."
 msgstr ""
 
-#: scripts/ui/hud.gd:294
+#: scripts/ui/hud.gd:296
 msgid "ДЕСАНТ"
 msgstr ""
 
-#: scripts/ui/hud.gd:294
+#: scripts/ui/hud.gd:296
 msgid "Висадити / прийняти десант"
 msgstr ""
 
-#: scripts/ui/hud.gd:295
+#: scripts/ui/hud.gd:297
 msgid "Поставити димову завісу перед машиною"
 msgstr ""
 
-#: scripts/ui/hud.gd:301
+#: scripts/ui/hud.gd:303
 msgid "ПІДТРИМКА  —  ЛКМ по цілі"
 msgstr ""
 
-#: scripts/ui/hud.gd:303
+#: scripts/ui/hud.gd:305
 msgid "МІНОМЕТ"
 msgstr ""
 
-#: scripts/ui/hud.gd:303
+#: scripts/ui/hud.gd:305
 msgid "Мінометний наліт по області (~12 с, розкид)"
 msgstr ""
 
-#: scripts/ui/hud.gd:304
+#: scripts/ui/hud.gd:306
 msgid "FPV-дрон по позначеній цілі"
 msgstr ""
 
-#: scripts/ui/hud.gd:305
+#: scripts/ui/hud.gd:307
 msgid "ДИМ.ЗАВ."
 msgstr ""
 
-#: scripts/ui/hud.gd:305
+#: scripts/ui/hud.gd:307
 msgid "Димові снаряди: закривають огляд ~45 с"
 msgstr ""
 
-#: scripts/ui/hud.gd:347
+#: scripts/ui/hud.gd:349
 msgid "НАЛАШТУВАННЯ  (гра на паузі)"
 msgstr ""
 
-#: scripts/ui/hud.gd:350
+#: scripts/ui/hud.gd:352
 msgid "ЗАКРИТИ  ✕"
 msgstr ""
 
-#: scripts/ui/hud.gd:408
+#: scripts/ui/hud.gd:410
 msgid "НЕМАЄ СИГНАЛУ"
 msgstr ""
 
-#: scripts/ui/hud.gd:411
+#: scripts/ui/hud.gd:413
 msgid "Зв'язок з БПЛА втрачено (РЕБ противника). Підрозділи діють за останніми наказами —\nви бачите лише радіоповідомлення."
 msgstr ""
 
-#: scripts/ui/hud.gd:420
+#: scripts/ui/hud.gd:422
 msgid "ЗАПУСТИТИ ЗАПАСНИЙ ДРОН"
 msgstr ""
 
-#: scripts/ui/hud.gd:423
+#: scripts/ui/hud.gd:425
 msgid "ПРИСКОРИТИ ЧАС x4"
 msgstr ""
 
-#: scripts/ui/hud.gd:426
+#: scripts/ui/hud.gd:428
 msgid "ЗАВЕРШИТИ МІСІЮ"
 msgstr ""
 
-#: scripts/ui/hud.gd:439
+#: scripts/ui/hud.gd:441
 msgid "Запасний дрон у дорозі: %d с"
 msgstr ""
 
-#: scripts/ui/hud.gd:441
+#: scripts/ui/hud.gd:443
 msgid "Запасних дронів: %d"
 msgstr ""
 
-#: scripts/ui/hud.gd:443
+#: scripts/ui/hud.gd:445
 msgid "Запасних дронів немає — бій завершиться без спостереження."
 msgstr ""
 
-#: scripts/ui/hud.gd:445
+#: scripts/ui/hud.gd:447
 msgid "ЗВИЧАЙНА ШВИДКІСТЬ"
 msgstr ""
 
-#: scripts/ui/hud.gd:506
+#: scripts/ui/hud.gd:508
 msgid "   вітер "
 msgstr ""
 
-#: scripts/ui/hud.gd:512
+#: scripts/ui/hud.gd:514
 msgid "ВИС %d м · %d м/с · КУРС %03d° · x%.1f · %d м · ЗВ'ЯЗОК %s %d%%"
 msgstr ""
 
-#: scripts/ui/hud.gd:519
+#: scripts/ui/hud.gd:521
 msgid "⚠ РЕБ: ПОДАВЛЕННЯ СИГНАЛУ • РЕР ПЕЛЕНГУЄ ДРОН %d%%"
 msgstr ""
 
-#: scripts/ui/hud.gd:521
+#: scripts/ui/hud.gd:523
 msgid "⚠ РЕБ: ПОДАВЛЕННЯ СИГНАЛУ — наберіть висоту або відійдіть"
 msgstr ""
 
-#: scripts/ui/hud.gd:523
+#: scripts/ui/hud.gd:525
 msgid "⚠ КРИТИЧНИЙ ЗВ'ЯЗОК — РИЗИК ПАДІННЯ ДРОНА! ВІДВЕДІТЬ ДРОН"
 msgstr ""
 
-#: scripts/ui/hud.gd:548
+#: scripts/ui/hud.gd:550
 msgid "ВИСАДКА"
 msgstr ""
 
-#: scripts/ui/hud.gd:548
+#: scripts/ui/hud.gd:550
 msgid "БІЙ"
 msgstr ""
 
-#: scripts/ui/hud.gd:552
+#: scripts/ui/hud.gd:554
 msgid "[center][color=#%s]%s[/color]  │  ЗАВДАННЯ: %s  │  [color=#%s]%s[/color]  │  КОНТАКТИ: [color=#%s]◆%d ◇%d ?%d[/color]"
 msgstr ""
 
-#: scripts/ui/hud.gd:601
+#: scripts/ui/hud.gd:603
 msgid "У КОЛОНІ"
 msgstr ""
 
-#: scripts/ui/hud.gd:603
+#: scripts/ui/hud.gd:605
 msgid "+%d ПОРАН."
 msgstr ""
 
-#: scripts/ui/hud.gd:612
+#: scripts/ui/hud.gd:614
 msgid "ЗНИЩЕНО"
 msgstr ""
 
-#: scripts/ui/hud.gd:637
+#: scripts/ui/hud.gd:639
 msgid "немає видимості"
 msgstr ""
 
-#: scripts/ui/hud.gd:637
+#: scripts/ui/hud.gd:639
 msgid "не бачить"
 msgstr ""
 
-#: scripts/ui/hud.gd:637
+#: scripts/ui/hud.gd:639
 msgid "ціль не виявлена"
 msgstr ""
 
-#: scripts/ui/hud.gd:637
+#: scripts/ui/hud.gd:639
 msgid "нема цілі"
 msgstr ""
 
-#: scripts/ui/hud.gd:638
+#: scripts/ui/hud.gd:640
 msgid "перезаряджає"
 msgstr ""
 
-#: scripts/ui/hud.gd:638
+#: scripts/ui/hud.gd:640
 msgid "перезаряд."
 msgstr ""
 
-#: scripts/ui/hud.gd:638
+#: scripts/ui/hud.gd:640
 msgid "притиснут."
 msgstr ""
 
-#: scripts/ui/hud.gd:638
+#: scripts/ui/hud.gd:640
 msgid "немає набоїв"
 msgstr ""
 
-#: scripts/ui/hud.gd:638
+#: scripts/ui/hud.gd:640
 msgid "без набоїв"
 msgstr ""
 
-#: scripts/ui/hud.gd:639
+#: scripts/ui/hud.gd:641
 msgid "береже набої"
 msgstr ""
 
-#: scripts/ui/hud.gd:639
+#: scripts/ui/hud.gd:641
 msgid "береже БК"
 msgstr ""
 
-#: scripts/ui/hud.gd:639
+#: scripts/ui/hud.gd:641
 msgid "рухається"
 msgstr ""
 
-#: scripts/ui/hud.gd:639
+#: scripts/ui/hud.gd:641
 msgid "у русі"
 msgstr ""
 
-#: scripts/ui/hud.gd:660
+#: scripts/ui/hud.gd:662
 msgid "[color=#%s]Гранати[/color] %s"
 msgstr ""
 
-#: scripts/ui/hud.gd:662
+#: scripts/ui/hud.gd:664
 msgid "[color=#%s]ВОГ[/color] %s"
 msgstr ""
 
-#: scripts/ui/hud.gd:663
+#: scripts/ui/hud.gd:665
 msgid "[color=#%s]РПГ[/color] %d"
 msgstr ""
 
-#: scripts/ui/hud.gd:664
+#: scripts/ui/hud.gd:666
 msgid "[color=#%s]Дим[/color] %d"
 msgstr ""
 
-#: scripts/ui/hud.gd:696
+#: scripts/ui/hud.gd:698
 msgid "▲ під вогнем"
 msgstr ""
 
-#: scripts/ui/hud.gd:696
+#: scripts/ui/hud.gd:698
 msgid "▲▲ притиснутий"
 msgstr ""
 
-#: scripts/ui/hud.gd:703
+#: scripts/ui/hud.gd:705
 msgid "[color=#%s]ЗДОР.[/color]"
 msgstr ""
 
-#: scripts/ui/hud.gd:705
+#: scripts/ui/hud.gd:707
 msgid "[color=#%s]ПОРАН.[/color]"
 msgstr ""
 
-#: scripts/ui/hud.gd:707
+#: scripts/ui/hud.gd:709
 msgid "[color=#%s]НЕДІЄЗД. %s[/color]"
 msgstr ""
 
-#: scripts/ui/hud.gd:708
+#: scripts/ui/hud.gd:710
 msgid "[color=#888888]ЗАГИН.[/color]"
 msgstr ""
 
-#: scripts/ui/hud.gd:717
+#: scripts/ui/hud.gd:719
 msgid "[b]ПОРАНЕНИЙ[/b]\n%s (%s)\nСтан: %s\n"
 msgstr ""
 
-#: scripts/ui/hud.gd:718
+#: scripts/ui/hud.gd:720
 msgid "Евакуація: %s\n"
 msgstr ""
 
-#: scripts/ui/hud.gd:718
+#: scripts/ui/hud.gd:720
 msgid "позначено"
 msgstr ""
 
-#: scripts/ui/hud.gd:718
+#: scripts/ui/hud.gd:720
 msgid "не викликано"
 msgstr ""
 
-#: scripts/ui/hud.gd:719
+#: scripts/ui/hud.gd:721
 msgid "Медична допомога: %s\n\n"
 msgstr ""
 
-#: scripts/ui/hud.gd:719
+#: scripts/ui/hud.gd:721
 msgid "надано"
 msgstr ""
 
-#: scripts/ui/hud.gd:720
+#: scripts/ui/hud.gd:722
 msgid "[color=#%s]Натисніть 7 / ЕВАКУАЦІЯ, щоб викликати машину.[/color]\nДоступно машин: %d"
 msgstr ""
 
-#: scripts/ui/hud.gd:724
+#: scripts/ui/hud.gd:726
 msgid "[color=#%s]Нічого не вибрано.[/color]\n\nЛКМ: підрозділ / техніка\nCtrl+ЛКМ, 2×клік: один боєць\nРамка ЛКМ (Alt: бійці)\nПКМ по місцевості: наказ\nПКМ із протягуванням: рубіж\nПКМ по ворогу: позначити ціль\nЛКМ по пораненому, 7: евакуація\nF супровід, H огляд, Space пауза"
 msgstr ""
 
-#: scripts/ui/hud.gd:728
+#: scripts/ui/hud.gd:730
 msgid "утримання"
 msgstr ""
 
-#: scripts/ui/hud.gd:728
+#: scripts/ui/hud.gd:730
 msgid "посадка"
 msgstr ""
 
-#: scripts/ui/hud.gd:728
+#: scripts/ui/hud.gd:730
 msgid "у машині"
 msgstr ""
 
-#: scripts/ui/hud.gd:728
+#: scripts/ui/hud.gd:730
 msgid "оборона"
 msgstr ""
 
-#: scripts/ui/hud.gd:728
+#: scripts/ui/hud.gd:730
 msgid "зачистка окопу"
 msgstr ""
 
-#: scripts/ui/hud.gd:728
+#: scripts/ui/hud.gd:730
 msgid "конвой"
 msgstr ""
 
-#: scripts/ui/hud.gd:728
+#: scripts/ui/hud.gd:730
 msgid "у будівлі"
 msgstr ""
 
-#: scripts/ui/hud.gd:728
+#: scripts/ui/hud.gd:730
 msgid "зачистка будівлі"
 msgstr ""
 
-#: scripts/ui/hud.gd:730
+#: scripts/ui/hud.gd:732
 msgid "[b]%s[/b]   [color=#%s]наказ: %s[/color]\n"
 msgstr ""
 
-#: scripts/ui/hud.gd:733
+#: scripts/ui/hud.gd:735
 msgid "[color=#%s]Мораль[/color] %s   [color=#%s]Подавлення[/color] %s\n"
 msgstr ""
 
-#: scripts/ui/hud.gd:736
+#: scripts/ui/hud.gd:738
 msgid "У машині: %s\n"
 msgstr ""
 
-#: scripts/ui/hud.gd:739
+#: scripts/ui/hud.gd:741
 msgid "[color=#888888]%s %-9s евакуйовано[/color]\n"
 msgstr ""
 
-#: scripts/ui/hud.gd:759
+#: scripts/ui/hud.gd:766
 msgid "[color=#%s]⏳ Командир вибув — відділення без командування ще ~%d с[/color]\n"
 msgstr ""
 
-#: scripts/ui/hud.gd:761
+#: scripts/ui/hud.gd:768
 msgid "[color=#%s]Командує %s[/color]\n"
 msgstr ""
 
-#: scripts/ui/hud.gd:763
+#: scripts/ui/hud.gd:770
 msgid "[color=#%s]Командир вибув — керує старший[/color]\n"
 msgstr ""
 
-#: scripts/ui/hud.gd:765
+#: scripts/ui/hud.gd:772
 msgid "\n+ ще %d підрозділ(и) у вибраному"
 msgstr ""
 
-#: scripts/ui/hud.gd:766
+#: scripts/ui/hud.gd:773
 msgid "[color=#%s]Клік по бійцю — лише він\nShift+клік — додати до вибраних[/color]"
 msgstr ""
 
-#: scripts/ui/hud.gd:769
+#: scripts/ui/hud.gd:776
 msgid "[b]ВИБРАНО БІЙЦІВ: %d[/b]  [color=#%s](окремо від відділення)[/color]\n"
 msgstr ""
 
-#: scripts/ui/hud.gd:774
+#: scripts/ui/hud.gd:781
 msgid "з відділенням"
 msgstr ""
 
-#: scripts/ui/hud.gd:776
+#: scripts/ui/hud.gd:783
 msgid "   стан:%s%s\n"
 msgstr ""
 
-#: scripts/ui/hud.gd:776
+#: scripts/ui/hud.gd:783
 msgid "  [color=#%s]пам'ять: %s[/color]"
 msgstr ""
 
-#: scripts/ui/hud.gd:777
+#: scripts/ui/hud.gd:784
 msgid "\n[color=#%s]Наказ усьому відділенню поверне бійців до строю.[/color]"
 msgstr ""
 
-#: scripts/ui/hud.gd:779
+#: scripts/ui/hud.gd:786
 msgid "справна"
 msgstr ""
 
-#: scripts/ui/hud.gd:779
+#: scripts/ui/hud.gd:786
 msgid "пошкоджена"
 msgstr ""
 
-#: scripts/ui/hud.gd:779
+#: scripts/ui/hud.gd:786
 msgid "знерухомлена"
 msgstr ""
 
-#: scripts/ui/hud.gd:779
+#: scripts/ui/hud.gd:786
 msgid "знищена"
 msgstr ""
 
-#: scripts/ui/hud.gd:781
+#: scripts/ui/hud.gd:788
 msgid "Стан: %s   Міцність %s %d%%\n"
 msgstr ""
 
-#: scripts/ui/hud.gd:782
+#: scripts/ui/hud.gd:789
 msgid "Десант: %d / %d\n"
 msgstr ""
 
-#: scripts/ui/hud.gd:784
+#: scripts/ui/hud.gd:791
 msgid "Боєкомплект для піхоти: набої %s, гранати %s\n"
 msgstr ""
 
-#: scripts/ui/hud.gd:786
+#: scripts/ui/hud.gd:793
 msgid "Озброєння: %s (%d)\n"
 msgstr ""
 
-#: scripts/ui/hud.gd:788
+#: scripts/ui/hud.gd:795
 msgid "[color=#%s]Веде вогонь по цілі[/color]\n"
 msgstr ""
 
-#: scripts/ui/hud.gd:790
+#: scripts/ui/hud.gd:797
 msgid "Приписаний підрозділ: %s"
 msgstr ""
 
-#: scripts/ui/hud.gd:837
+#: scripts/ui/hud.gd:844
 msgid "ПОСАДКА@десант"
 msgstr ""
 
-#: scripts/ui/hud.gd:846
+#: scripts/ui/hud.gd:853
 msgid "ПКМ"
 msgstr ""
 
-#: scripts/ui/hud.gd:848
+#: scripts/ui/hud.gd:855
 msgid "ВИБІР ЦІЛІ: ЛКМ — застосувати, ПКМ / Esc — скасувати"
 msgstr ""
 
-#: scripts/ui/hud.gd:850
+#: scripts/ui/hud.gd:857
 msgid "УТРИМУВАТИ"
 msgstr ""
 
-#: scripts/ui/hud.gd:850
+#: scripts/ui/hud.gd:857
 msgid "ЗАЧИСТКА ОКОПУ (по точці в окопі) або БУДІВЛІ (по будинку)"
 msgstr ""
 
-#: scripts/ui/hud.gd:851
+#: scripts/ui/hud.gd:858
 msgid "ПОДАВЛЕННЯ (по точці, ~30 с)"
 msgstr ""
 
-#: scripts/ui/hud.gd:852
+#: scripts/ui/hud.gd:859
 msgid "Режим наказу: %s — %s по місцевості%s"
 msgstr ""
 
-#: scripts/ui/hud.gd:853
+#: scripts/ui/hud.gd:860
 msgid "  (один наказ; Shift — залишити)"
 msgstr ""
 
-#: scripts/ui/hud.gd:855
+#: scripts/ui/hud.gd:862
 msgid "Виберіть підрозділ: ЛКМ по бійцях або Tab   ·   F1 — керування   ·   ⚙ — налаштування"
 msgstr ""
 
-#: scripts/ui/hud.gd:938
+#: scripts/ui/hud.gd:945
 msgid "ОПТИЧНИЙ ЗУМ x%.1f — дрон на місці"
 msgstr ""
 
-#: scripts/ui/hud.gd:949
+#: scripts/ui/hud.gd:956
 msgid "%d м/с"
 msgstr ""
 
-#: scripts/ui/hud.gd:952
+#: scripts/ui/hud.gd:959
 msgid "СУПРОВІД"
 msgstr ""
 
-#: scripts/ui/hud.gd:954
+#: scripts/ui/hud.gd:961
 msgid "АВТОПІЛОТ → ТОЧКА"
 msgstr ""
 
@@ -3648,135 +3656,159 @@ msgid "  • евакуювати пораненого\n"
 msgstr ""
 
 #: scripts/ui/main_menu.gd:361
-msgid "  • зачищати окоп\n\n"
+msgid "  • зачищати окоп\n"
 msgstr ""
 
 #: scripts/ui/main_menu.gd:362
-msgid "Кожен крок пояснює підказка вгорі екрана, кнопки, які треба натиснути, підсвічуються. "
+msgid "  • бачити зону огляду, причину «не стріляє» й напрям обстрілу\n"
 msgstr ""
 
 #: scripts/ui/main_menu.gd:363
+msgid "  • поповнювати набої від машини\n\n"
+msgstr ""
+
+#: scripts/ui/main_menu.gd:364
+msgid "Кожен крок пояснює підказка вгорі екрана, кнопки, які треба натиснути, підсвічуються. "
+msgstr ""
+
+#: scripts/ui/main_menu.gd:365
 msgid "Займає 10–15 хвилин."
 msgstr ""
 
-#: scripts/ui/main_menu.gd:366
+#: scripts/ui/main_menu.gd:368
 msgid "✓ Навчання вже пройдено — можна повторити будь-коли."
 msgstr ""
 
-#: scripts/ui/main_menu.gd:367
+#: scripts/ui/main_menu.gd:369
 msgid "ПОЧАТИ НАВЧАННЯ"
 msgstr ""
 
-#: scripts/ui/main_menu.gd:382
-msgid "ЛКМ по підрозділу"
+#: scripts/ui/main_menu.gd:379
+msgid "[color=#%s]Крок 2 — «Сіра зона»[/color]: розвідка дроном під РЕБ противника. Знайти й підтвердити 6 позицій, не втративши єдиний дрон: тримати висоту й відстань, дивитися в зум, не висіти в зоні РЕБ. 5–15 хвилин."
 msgstr ""
 
 #: scripts/ui/main_menu.gd:382
-msgid "вибрати відділення / техніку (ЛКМ по порожньому — зняти вибір)"
+msgid "✓ Крок 2 пройдено."
 msgstr ""
 
 #: scripts/ui/main_menu.gd:383
-msgid "Ctrl+ЛКМ, подвійний клік"
-msgstr ""
-
-#: scripts/ui/main_menu.gd:383
-msgid "вибрати одного бійця"
-msgstr ""
-
-#: scripts/ui/main_menu.gd:384
-msgid "Shift+ЛКМ"
-msgstr ""
-
-#: scripts/ui/main_menu.gd:384
-msgid "додати до вибору"
-msgstr ""
-
-#: scripts/ui/main_menu.gd:385
-msgid "Рамка ЛКМ (Alt — бійці)"
-msgstr ""
-
-#: scripts/ui/main_menu.gd:385
-msgid "вибір кількох підрозділів / бійців"
-msgstr ""
-
-#: scripts/ui/main_menu.gd:386
-msgid "ПКМ по місцевості"
-msgstr ""
-
-#: scripts/ui/main_menu.gd:386
-msgid "наказ у поточному режимі (один наказ; Shift — залишити режим)"
-msgstr ""
-
-#: scripts/ui/main_menu.gd:387
-msgid "ПКМ із протягуванням"
-msgstr ""
-
-#: scripts/ui/main_menu.gd:387
-msgid "розгортання на рубежі з напрямком"
-msgstr ""
-
-#: scripts/ui/main_menu.gd:388
-msgid "ПКМ по противнику"
-msgstr ""
-
-#: scripts/ui/main_menu.gd:388
-msgid "позначити ціль, техніка б'є по ній"
-msgstr ""
-
-#: scripts/ui/main_menu.gd:389
-msgid "рух / штурм / утримувати / зачистка (окопу або будівлі)"
-msgstr ""
-
-#: scripts/ui/main_menu.gd:390
-msgid "піхота: перебіжками / подавлення / за технікою"
-msgstr ""
-
-#: scripts/ui/main_menu.gd:391
-msgid "техніка: лобом → бортом → кормою до противника → вільно"
-msgstr ""
-
-#: scripts/ui/main_menu.gd:392
-msgid "відхід, висадка/посадка, дим, евакуація"
-msgstr ""
-
-#: scripts/ui/main_menu.gd:393
-msgid "Z / X / C, далі ЛКМ"
-msgstr ""
-
-#: scripts/ui/main_menu.gd:393
-msgid "міномет / FPV-дрон / димова завіса"
-msgstr ""
-
-#: scripts/ui/main_menu.gd:394
-msgid "налаштування в бою (клавіші, камера)"
-msgstr ""
-
-#: scripts/ui/main_menu.gd:395
-msgid "політ дрона (з інерцією), поворот, висота"
-msgstr ""
-
-#: scripts/ui/main_menu.gd:396
-msgid "Колесо миші"
-msgstr ""
-
-#: scripts/ui/main_menu.gd:396
-msgid "оптичний зум x1–x10 — дрон НЕ рухається"
-msgstr ""
-
-#: scripts/ui/main_menu.gd:397
-msgid "Shift+колесо, СКМ"
-msgstr ""
-
-#: scripts/ui/main_menu.gd:397
-msgid "висота дрона; поворот і нахил камери"
+msgid "КРОК 2: РОЗВІДКА"
 msgstr ""
 
 #: scripts/ui/main_menu.gd:398
-msgid "супровід / загальний огляд / наступний підрозділ"
+msgid "ЛКМ по підрозділу"
+msgstr ""
+
+#: scripts/ui/main_menu.gd:398
+msgid "вибрати відділення / техніку (ЛКМ по порожньому — зняти вибір)"
 msgstr ""
 
 #: scripts/ui/main_menu.gd:399
+msgid "Ctrl+ЛКМ, подвійний клік"
+msgstr ""
+
+#: scripts/ui/main_menu.gd:399
+msgid "вибрати одного бійця"
+msgstr ""
+
+#: scripts/ui/main_menu.gd:400
+msgid "Shift+ЛКМ"
+msgstr ""
+
+#: scripts/ui/main_menu.gd:400
+msgid "додати до вибору"
+msgstr ""
+
+#: scripts/ui/main_menu.gd:401
+msgid "Рамка ЛКМ (Alt — бійці)"
+msgstr ""
+
+#: scripts/ui/main_menu.gd:401
+msgid "вибір кількох підрозділів / бійців"
+msgstr ""
+
+#: scripts/ui/main_menu.gd:402
+msgid "ПКМ по місцевості"
+msgstr ""
+
+#: scripts/ui/main_menu.gd:402
+msgid "наказ у поточному режимі (один наказ; Shift — залишити режим)"
+msgstr ""
+
+#: scripts/ui/main_menu.gd:403
+msgid "ПКМ із протягуванням"
+msgstr ""
+
+#: scripts/ui/main_menu.gd:403
+msgid "розгортання на рубежі з напрямком"
+msgstr ""
+
+#: scripts/ui/main_menu.gd:404
+msgid "ПКМ по противнику"
+msgstr ""
+
+#: scripts/ui/main_menu.gd:404
+msgid "позначити ціль, техніка б'є по ній"
+msgstr ""
+
+#: scripts/ui/main_menu.gd:405
+msgid "рух / штурм / утримувати / зачистка (окопу або будівлі)"
+msgstr ""
+
+#: scripts/ui/main_menu.gd:406
+msgid "піхота: перебіжками / подавлення / за технікою"
+msgstr ""
+
+#: scripts/ui/main_menu.gd:407
+msgid "техніка: лобом → бортом → кормою до противника → вільно"
+msgstr ""
+
+#: scripts/ui/main_menu.gd:408
+msgid "відхід, висадка/посадка, дим, евакуація, набої"
+msgstr ""
+
+#: scripts/ui/main_menu.gd:409
+msgid "Z / X / C, далі ЛКМ"
+msgstr ""
+
+#: scripts/ui/main_menu.gd:409
+msgid "міномет / FPV-дрон / димова завіса"
+msgstr ""
+
+#: scripts/ui/main_menu.gd:410
+msgid "налаштування в бою (клавіші, камера)"
+msgstr ""
+
+#: scripts/ui/main_menu.gd:411
+msgid "політ дрона (з інерцією), поворот, висота"
+msgstr ""
+
+#: scripts/ui/main_menu.gd:412
+msgid "Колесо миші"
+msgstr ""
+
+#: scripts/ui/main_menu.gd:412
+msgid "оптичний зум x1–x10 — дрон НЕ рухається"
+msgstr ""
+
+#: scripts/ui/main_menu.gd:413
+msgid "Shift+колесо, СКМ"
+msgstr ""
+
+#: scripts/ui/main_menu.gd:413
+msgid "висота дрона; поворот і нахил камери"
+msgstr ""
+
+#: scripts/ui/main_menu.gd:414
+msgid "супровід / загальний огляд / наступний підрозділ"
+msgstr ""
+
+#: scripts/ui/main_menu.gd:415
 msgid "тактична пауза, швидкість гри"
+msgstr ""
+
+#: scripts/ui/main_menu.gd:416
+msgid "довідка в бою / радіожурнал"
 msgstr ""
 
 #: scripts/ui/markers.gd:55
@@ -4455,199 +4487,227 @@ msgstr ""
 msgid "зайнято камерою"
 msgstr ""
 
-#: scripts/ui/training.gd:48
+#: scripts/ui/training.gd:49
 msgid "Пропустити крок"
 msgstr ""
 
-#: scripts/ui/training.gd:48
+#: scripts/ui/training.gd:49
 msgid "Перейти до наступного кроку"
 msgstr ""
 
-#: scripts/ui/training.gd:64
+#: scripts/ui/training.gd:65
 msgid "ДАЛІ  ▸"
 msgstr ""
 
-#: scripts/ui/training.gd:118
+#: scripts/ui/training.gd:119
 msgid "КОМАНДИР ЧЕРЕЗ ДРОН"
 msgstr ""
 
-#: scripts/ui/training.gd:119
+#: scripts/ui/training.gd:120
 msgid "Ви бачите бій очима розвідувального дрона «ОКО» і віддаєте накази. Бійці самі шукають укриття, обирають цілі й стріляють — ваша справа вирішувати, КУДИ і ЯК діяти.\nВідділення В-1 зараз висувається на вихідний рубіж."
 msgstr ""
 
-#: scripts/ui/training.gd:121
+#: scripts/ui/training.gd:122
 msgid "ПОЛІТ ДРОНА"
 msgstr ""
 
-#: scripts/ui/training.gd:122
+#: scripts/ui/training.gd:123
 msgid "Клавіші W A S D — політ дрона. Дрон має інерцію і реагує не миттєво, як справжній.\nПролетіть трохи вперед, у бік поля."
 msgstr ""
 
-#: scripts/ui/training.gd:124
+#: scripts/ui/training.gd:125
 msgid "Очікую: пролетіть ~20 м"
 msgstr ""
 
-#: scripts/ui/training.gd:125
+#: scripts/ui/training.gd:126
 msgid "ПОВОРОТ"
 msgstr ""
 
-#: scripts/ui/training.gd:126
+#: scripts/ui/training.gd:127
 msgid "Q та E — поворот дрона, PgUp / PgDn — висота. Поверніть дрон, щоб оглянути місцевість."
 msgstr ""
 
-#: scripts/ui/training.gd:129
+#: scripts/ui/training.gd:130
 msgid "Очікую: поверніть дрон на ~30°"
 msgstr ""
 
-#: scripts/ui/training.gd:130
+#: scripts/ui/training.gd:131
 msgid "ОПТИЧНИЙ ЗУМ"
 msgstr ""
 
-#: scripts/ui/training.gd:131
+#: scripts/ui/training.gd:132
 msgid "Колесо миші — оптичний зум до x10. Сам дрон при цьому лишається на місці: так можна роздивитися противника здалеку, не підлітаючи під його РЕБ і вогонь.\nНаблизьте зображення хоча б до x3."
 msgstr ""
 
-#: scripts/ui/training.gd:133
+#: scripts/ui/training.gd:134
 msgid "Очікую: зум x3"
 msgstr ""
 
-#: scripts/ui/training.gd:134
+#: scripts/ui/training.gd:135
 msgid "ВИБІР ПІДРОЗДІЛУ"
 msgstr ""
 
-#: scripts/ui/training.gd:135
+#: scripts/ui/training.gd:136
 msgid "Клацніть лівою кнопкою по «В-1» у списку підрозділів зліва вгорі або по будь-якому бійцю на місцевості. Tab — перемикання між підрозділами."
 msgstr ""
 
-#: scripts/ui/training.gd:138
+#: scripts/ui/training.gd:139
 msgid "Очікую: вибране відділення В-1"
 msgstr ""
 
-#: scripts/ui/training.gd:139
-msgid "НАКАЗ НА РУХ"
-msgstr ""
-
 #: scripts/ui/training.gd:140
-msgid "Режим «1 РУХ» уже ввімкнено. Клацніть ПРАВОЮ кнопкою по руїнах, позначених жовтим маркером «А», — відділення піде туди й займе укриття."
+msgid "ЩО БАЧИТЬ ВІДДІЛЕННЯ"
 msgstr ""
 
 #: scripts/ui/training.gd:141
-msgid "А — РУЇНИ"
+msgid "Синя зона на землі навколо вибраного відділення — те, що бійці бачать зі своєї позиції. Посадки, будинки, пагорби й окопи закривають огляд: за ними противника не видно, і він не бачить вас.\nОбираючи місце для відділення, дивіться, чи видно звідти, куди треба стріляти. Зону можна вимкнути в налаштуваннях."
+msgstr ""
+
+#: scripts/ui/training.gd:143
+msgid "НАКАЗ НА РУХ"
 msgstr ""
 
 #: scripts/ui/training.gd:144
-msgid "Очікую: наказ на рух до точки А"
+msgid "Режим «1 РУХ» уже ввімкнено. Клацніть ПРАВОЮ кнопкою по руїнах, позначених жовтим маркером «А», — відділення піде туди й займе укриття."
 msgstr ""
 
 #: scripts/ui/training.gd:145
+msgid "А — РУЇНИ"
+msgstr ""
+
+#: scripts/ui/training.gd:148
+msgid "Очікую: наказ на рух до точки А"
+msgstr ""
+
+#: scripts/ui/training.gd:149
 msgid "ТАКТИЧНА ПАУЗА"
 msgstr ""
 
-#: scripts/ui/training.gd:146
+#: scripts/ui/training.gd:150
 msgid "Пробіл — тактична пауза. На паузі можна спокійно оглянути поле бою й віддати накази, час стоїть.\nПоставте гру на паузу, а потім зніміть її."
 msgstr ""
 
-#: scripts/ui/training.gd:150
+#: scripts/ui/training.gd:154
 msgid "Очікую: пауза → продовжити"
 msgstr ""
 
-#: scripts/ui/training.gd:151
+#: scripts/ui/training.gd:155
 msgid "ВИХІД НА РУБІЖ"
 msgstr ""
 
-#: scripts/ui/training.gd:152
+#: scripts/ui/training.gd:156
 msgid "Поки відділення рухається, час можна прискорити кнопкою «x1 / x2». Дочекайтеся, поки бійці зайдуть у руїни."
 msgstr ""
 
-#: scripts/ui/training.gd:156
+#: scripts/ui/training.gd:160
 msgid "Очікую: відділення в точці А"
 msgstr ""
 
-#: scripts/ui/training.gd:158
+#: scripts/ui/training.gd:162
 msgid "Попереду, приблизно за 80 м на північ, має бути пост противника. Пролетіть дроном уперед і роздивіться поле в зум. Противник замаскований — поки він не стріляє, його важко помітити.\nВиявлений противник позначається червоним ромбом."
 msgstr ""
 
-#: scripts/ui/training.gd:160
+#: scripts/ui/training.gd:164
 msgid "Очікую: противника виявлено"
 msgstr ""
 
-#: scripts/ui/training.gd:161
+#: scripts/ui/training.gd:165
 msgid "ПОЗНАЧИТИ ЦІЛЬ"
 msgstr ""
 
-#: scripts/ui/training.gd:162
+#: scripts/ui/training.gd:166
 msgid "Клацніть ПРАВОЮ кнопкою по червоному ромбу — ціль буде позначено. Бійці й техніка обстрілюють позначені цілі в першу чергу, а FPV-дрон б'є саме по них."
 msgstr ""
 
-#: scripts/ui/training.gd:164
+#: scripts/ui/training.gd:168
 msgid "Очікую: ціль позначено (ПКМ)"
 msgstr ""
 
-#: scripts/ui/training.gd:166
+#: scripts/ui/training.gd:169
+msgid "ЧОМУ НЕ СТРІЛЯЄ"
+msgstr ""
+
+#: scripts/ui/training.gd:170
+msgid "Список бійців зліва внизу: «·240» — скільки набоїв лишилося, «⊘ не бачить» — чому боєць мовчить (немає видимості, перезаряджає, притиснутий, береже набої).\nБіля вибраних бійців під обстрілом — стрілка, звідки б'ють: червона — стрільця видно, жовта з «?» — відомий лише напрям."
+msgstr ""
+
+#: scripts/ui/training.gd:174
 msgid "Натисніть Z (або кнопку «МІНОМЕТ» внизу), потім клацніть лівою кнопкою по посту. Міни летять ~12 с і лягають з розкидом — не викликайте вогонь ближче 40 м до своїх."
 msgstr ""
 
-#: scripts/ui/training.gd:169
+#: scripts/ui/training.gd:177
 msgid "Очікую: виклик міномета"
 msgstr ""
 
-#: scripts/ui/training.gd:171
+#: scripts/ui/training.gd:179
 msgid "Виберіть В-1, увімкніть «2 ШТУРМ» і клацніть ПРАВОЮ кнопкою по посту. Відділення піде перебіжками: одна група прикриває вогнем, друга біжить. Перед відкритим полем можна поставити дим — «6 ДИМ» або C."
 msgstr ""
 
-#: scripts/ui/training.gd:175
+#: scripts/ui/training.gd:183
 msgid "Очікую: пост знищено або взято"
 msgstr ""
 
-#: scripts/ui/training.gd:176
+#: scripts/ui/training.gd:184
 msgid "ПОРАНЕНИЙ"
 msgstr ""
 
-#: scripts/ui/training.gd:177
-msgid "Снайпер! Один із бійців важко поранений (помаранчевий хрест і таймер). Медик відділення надасть першу допомогу, але врятує лише евакуація.\nКлацніть по пораненому, потім натисніть 7 або «ЕВАКУАЦІЯ»."
-msgstr ""
-
-#: scripts/ui/training.gd:181
-msgid "Очікую: евакуацію викликано"
-msgstr ""
-
-#: scripts/ui/training.gd:182
-msgid "ЗАЧИСТКА ОКОПУ"
-msgstr ""
-
-#: scripts/ui/training.gd:183
-msgid "Біля північної посадки — короткий окоп з двома бійцями противника. Виберіть В-1, увімкніть «8 ЗАЧИСТКА» і клацніть ПРАВОЮ кнопкою по окопу. Бійці зайдуть у траншею колоною і за кожен ріг спершу кинуть гранату."
-msgstr ""
-
-#: scripts/ui/training.gd:187
-msgid "Очікую: окоп зачищено"
-msgstr ""
-
-#: scripts/ui/training.gd:188
-msgid "НАВЧАННЯ ЗАВЕРШЕНО"
+#: scripts/ui/training.gd:185
+msgid "Снайпер! Один із бійців важко поранений (помаранчевий хрест і таймер). Якщо він лежить на виду в противника, двоє товаришів самі відтягнуть його в укриття; медик надасть першу допомогу, але врятує лише евакуація.\nКлацніть по пораненому, потім натисніть 7 або «ЕВАКУАЦІЯ»."
 msgstr ""
 
 #: scripts/ui/training.gd:189
-msgid "Ви вмієте все головне. Ще кілька порад:\n• Ctrl+клік або подвійний клік — окремий боєць; рамка мишею — кілька.\n• F — дрон супроводжує вибраних, H — загальний огляд.\n• У бою бережіть людей: у кампанії загиблі вибувають назавжди, а поранені пропускають наступний бій."
+msgid "Очікую: евакуацію викликано"
 msgstr ""
 
-#: scripts/ui/training.gd:208
+#: scripts/ui/training.gd:190
+msgid "ЗАЧИСТКА ОКОПУ"
+msgstr ""
+
+#: scripts/ui/training.gd:191
+msgid "Біля північної посадки — короткий окоп з двома бійцями противника. Виберіть В-1, увімкніть «8 ЗАЧИСТКА» і клацніть ПРАВОЮ кнопкою по окопу. Бійці зайдуть у траншею колоною і за кожен ріг спершу кинуть гранату."
+msgstr ""
+
+#: scripts/ui/training.gd:195
+msgid "Очікую: окоп зачищено"
+msgstr ""
+
+#: scripts/ui/training.gd:197
+msgid "Бій з'їв набої: у списку бійців «·» стало менше, а з одним запасним магазином боєць береже набої й стріляє короткими чергами. До вас під'їхала M113 із запасом.\nВиберіть В-1 і натисніть 9 або «НАБОЇ» — відділення піде до машини й поповниться. Якщо відділення стоїть на «Тримати» поруч із БМП чи M113, бійці ходять по набої самі."
+msgstr ""
+
+#: scripts/ui/training.gd:201
+msgid "Очікую: набої поповнено"
+msgstr ""
+
+#: scripts/ui/training.gd:202
+msgid "НАВЧАННЯ ЗАВЕРШЕНО"
+msgstr ""
+
+#: scripts/ui/training.gd:203
+msgid "Ви вмієте все головне. Ще кілька порад:\n• Ctrl+клік або подвійний клік — окремий боєць; рамка мишею — кілька.\n• F — дрон супроводжує вибраних, H — загальний огляд, F1 — усі клавіші.\n• У бою бережіть людей: у кампанії загиблі вибувають назавжди, а поранені пропускають наступний бій.\nДругий крок навчання — «Сіра зона»: розвідка дроном під РЕБ противника (меню «Навчання»)."
+msgstr ""
+
+#: scripts/ui/training.gd:228
+msgid "M113 «22» з боєкомплектом підходить до В-1."
+msgstr ""
+
+#: scripts/ui/training.gd:256
 msgid "снайпер"
 msgstr ""
 
-#: scripts/ui/training.gd:209
+#: scripts/ui/training.gd:257
 msgid "Снайпер! %s важко поранений."
 msgstr ""
 
-#: scripts/ui/training.gd:224
+#: scripts/ui/training.gd:272
 msgid "НАВЧАННЯ • КРОК %d / %d"
 msgstr ""
 
-#: scripts/ui/training.gd:232
+#: scripts/ui/training.gd:280
 msgid "ЗАВЕРШИТИ НАВЧАННЯ"
 msgstr ""
 
-#: scripts/ui/training.gd:279
+#: scripts/ui/training.gd:327
 msgid "✓ Виконано"
 msgstr ""
 
@@ -4739,15 +4799,75 @@ msgstr ""
 msgid "Оточений противник зі зламаною мораллю здається. Боєць конвоює його в тил —\nце підвищує оцінку операції."
 msgstr ""
 
-#: scripts/ui/tutorial.gd:48
+#: scripts/ui/tutorial.gd:20
+msgid "ЗОНА ОГЛЯДУ"
+msgstr ""
+
+#: scripts/ui/tutorial.gd:20
+msgid "Синя зона на землі — те, що вибраний підрозділ бачить зі своєї позиції. Посадки, будинки, пагорби\nй окопи закривають огляд. Вимикається в налаштуваннях."
+msgstr ""
+
+#: scripts/ui/tutorial.gd:21
+msgid "«⊘ не бачить», «⊘ перезаряд.» — причина, чому боєць мовчить; «·240» — набої. Стрілка біля бійця —\nзвідки б'ють: червона — стрільця видно, жовта з «?» — відомий лише напрям."
+msgstr ""
+
+#: scripts/ui/tutorial.gd:22
+msgid "НАБОЇ ЗАКІНЧУЮТЬСЯ"
+msgstr ""
+
+#: scripts/ui/tutorial.gd:22
+msgid "З одним запасним магазином боєць береже набої. 9 — «НАБОЇ»: відділення йде до найближчої\nБМП / M113 по боєкомплект; на «Тримати» поруч із машиною бійці поповнюються самі."
+msgstr ""
+
+#: scripts/ui/tutorial.gd:23
+msgid "ВІДТЯГУЮТЬ ПОРАНЕНОГО"
+msgstr ""
+
+#: scripts/ui/tutorial.gd:23
+msgid "Поранений лежав на виду в противника — двоє бійців тягнуть його в найближче укриття,\nпотім перша допомога. Поки тягнуть, вони не стріляють."
+msgstr ""
+
+#: scripts/ui/tutorial.gd:24
+msgid "УТРИМАННЯ ПОЗИЦІЇ"
+msgstr ""
+
+#: scripts/ui/tutorial.gd:24
+msgid "Позицію взято, але противник контратакуватиме. Таймер угорі: утримайте зону до кінця.\nЗаймайте будинки й окоп з боку противника, поповніть набої, поки тихо. Без наших у зоні таймер стоїть."
+msgstr ""
+
+#: scripts/ui/tutorial.gd:25
+msgid "СКЛАД БОЄПРИПАСІВ"
+msgstr ""
+
+#: scripts/ui/tutorial.gd:25
+msgid "Ціль рейду. Склад горить від FPV, ПТРК, РПГ чи близьких мін і вибухає — не стійте поруч.\nКоли довкола немає противника, бійці можуть підійти й підірвати його зарядом."
+msgstr ""
+
+#: scripts/ui/tutorial.gd:26
+msgid "ПІДРИВ"
+msgstr ""
+
+#: scripts/ui/tutorial.gd:26
+msgid "Боєць закладає заряд. Вибух — через 20 с, відділення відходить саме. Так само можна\nпідірвати станцію РЕБ, біля якої FPV часто втрачає зв'язок."
+msgstr ""
+
+#: scripts/ui/tutorial.gd:27
+msgid "РОЗВІДКА ПОЗИЦІЙ"
+msgstr ""
+
+#: scripts/ui/tutorial.gd:27
+msgid "Знайдіть і підтвердіть дроном усі позиції (лічильник угорі). Підтверджує лише чиста картинка:\nтримайтеся високо й далеко, наближайте зумом. Дрон один — у зоні РЕБ не висіть."
+msgstr ""
+
+#: scripts/ui/tutorial.gd:56
 msgid "Вимкнути підказки"
 msgstr ""
 
-#: scripts/ui/tutorial.gd:49
+#: scripts/ui/tutorial.gd:57
 msgid "Зрозуміло"
 msgstr ""
 
-#: scripts/ui/tutorial.gd:141
+#: scripts/ui/tutorial.gd:175
 msgid "ПІДКАЗКА • "
 msgstr ""
 

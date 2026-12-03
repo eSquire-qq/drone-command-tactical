@@ -630,6 +630,7 @@ var tb_step := -1
 var mg_t := 0.0
 var shot_taken := false
 var tb_t := 0.0
+var _tshot_done := -1
 
 
 func _training_bot() -> void:
@@ -640,56 +641,76 @@ func _training_bot() -> void:
 		tb_step = tr.idx
 		tb_t = 0.0
 	tb_t += get_process_delta_time()
+	# `--tshots=<dir>`: a picture of every training step (windowed)
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--tshots=") and tb_t > 0.9 and tb_t < 2.0 and _tshot_done != tr.idx and DisplayServer.get_name() != "headless":
+			_tshot_done = tr.idx
+			var pth: String = a.substr(9).path_join("step_%02d_%s.png" % [tr.idx + 1, String(tr.steps[tr.idx].get("id", ""))])
+			get_viewport().get_texture().get_image().save_png(pth)
 	if tb_t < 1.0 or tr.done_t >= 0.0:
 		return
 	var sq = W.mission.friendly_squads[0]
 	var post := Vector3(13, 0, -34)
-	match tr.idx:
-		0, 14:
+	# by step id, not index: steps get added in the middle
+	match String(tr.steps[tr.idx].get("id", "")):
+		"intro", "vision", "fire_state", "finish":
 			tr.info_ok = true
-		1:
+		"fly":
 			W.cam.teleport_view(Vector3(0, 0, 40), 80.0, 45.0, 0.0)
-		2:
+		"turn":
 			W.cam.teleport_view(Vector3(0, 0, 40), 80.0, 45.0, 1.0)
-		3:
+		"zoom":
 			W.cam.zoom_t = 4.0
-		4:
+		"select":
 			W.cam.zoom_t = 1.0
 			if not sq.mounted and sq.active_count() > 0:
 				W.command.select_object(sq)
-		5:
+		"move":
 			W.command.select_object(sq)
 			W.command.mode = "move"
 			W.command._order_at(W.grid.ground(Vector3(-14, 0, 52)))
-		6:
+		"pause":
 			if tb_t < 1.5:
 				get_tree().paused = true
 			else:
 				get_tree().paused = false
-		7:
+		"reach":
 			Engine.time_scale = 3.0
-		8:
+		"recon":
 			W.cam.teleport_view(Vector3(10, 0, -10), 60.0, 45.0, 0.0)
-		9:
+		"mark":
 			for m in tr._team("Пост").members:
 				if m.is_active():
 					m.marked = true
 					break
-		10:
+		"mortar":
 			if W.mission.use_support("mortar"):
 				W.combat.mortar_strike(post, 4, 11.0, 0)
-		11:
+		"assault":
 			if sq.order != "assault":
 				sq.issue_order("assault", post)
 			if tb_t > 240.0:
 				tr._skip()
-		12:
+		"wounded":
 			if tr.wounded and is_instance_valid(tr.wounded) and not tr.wounded.evac_marked:
 				W.evac.request(tr.wounded)
-		13:
+		"clear":
 			if sq.order != "clear":
 				sq.issue_order("clear", Vector3(-42, 0, -68))
 			if tb_t > 300.0:
+				tr._skip()
+		"ammo":
+			# once the M113 has stopped next to the squad: the AMMO order
+			var v = tr.supply_v
+			if "--verbose" in OS.get_cmdline_user_args() and Engine.get_process_frames() % 600 == 0 and v != null:
+				print("[TRAINING] ammo t=%.0f order=%s call=%s runners=%d vehicle moving=%s d=%.0f rounds=%d threat=%s" % [tb_t, sq.order, sq.resup_call != null, sq.resup_men.size(),
+					v.moving, v.global_position.distance_to(sq.center()), v.stock_rounds, sq.nearest_threat(v.global_position)])
+				for m in sq.active_members():
+					print("[TRAINING]   %s mags %d/%d nades %d/%d act=%s mv=%s supp=%d solo=%s post=%s state=%s" % [m.uname, m.mags_left, m.mags_start, m.grenades, m.nades_start, m.action, m.moving, m.supp_level, m.solo, m.post != null, m.ai.state])
+			if v != null and is_instance_valid(v) and not v.moving and sq.resup_call == null and sq.resup_men.is_empty() and tb_t > 4.0:
+				W.command.select_object(sq)
+				W.command.cmd_resupply()
+			if tb_t > 240.0:
 				tr._skip()
 
 

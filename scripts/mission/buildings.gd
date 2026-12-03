@@ -64,11 +64,23 @@ static func post_score(w: Dictionary, threats: Array, toward: Vector3) -> float:
 
 
 ## The best posts for `n` men: the most useful first, but not all at the
-## neighbouring windows of one floor.
-static func pick_posts(b: Dictionary, n: int, threats: Array, toward: Vector3) -> Array:
+## neighbouring windows of one floor or in one column up the wall.
+## `near` = {"p": point, "n": wall normal} where the player points: the windows
+## around it come first. `own` — a squad whose own posts count as free.
+static func pick_posts(b: Dictionary, n: int, threats: Array, toward: Vector3, near = null, own = null) -> Array:
 	var cands: Array = []
-	for w in free_posts(b):
-		cands.append([post_score(w, threats, toward), w])
+	var posts: Array = free_posts(b)
+	if own != null:
+		for m in own.members:
+			if m.post != null and m.post["b"] == b["id"] and not posts.has(m.post):
+				posts.append(m.post)
+	for w in posts:
+		var sc: float
+		if near != null:
+			sc = (w["dir"] as Vector3).dot(near["n"]) * AIConfig.WIN_FACE_W - (w["post"] as Vector3).distance_to(near["p"]) * AIConfig.WIN_NEAR_W
+		else:
+			sc = post_score(w, threats, toward)
+		cands.append([sc, w])
 	var out: Array = []
 	while out.size() < n and not cands.is_empty():
 		var bi := -1
@@ -77,7 +89,9 @@ static func pick_posts(b: Dictionary, n: int, threats: Array, toward: Vector3) -
 			var s: float = cands[i][0]
 			var w: Dictionary = cands[i][1]
 			for o in out:
-				if int(o.get("floor", 0)) == int(w.get("floor", 0)) and (o["post"] as Vector3).distance_to(w["post"]) < AIConfig.WIN_SPACING:
+				var op: Vector3 = o["post"]
+				var wp: Vector3 = w["post"]
+				if absi(int(o.get("floor", 0)) - int(w.get("floor", 0))) <= 1 and Vector2(op.x - wp.x, op.z - wp.z).length() < AIConfig.WIN_SPACING:
 					s -= AIConfig.WIN_SPACING_PEN
 			if s > bs:
 				bs = s
@@ -85,6 +99,40 @@ static func pick_posts(b: Dictionary, n: int, threats: Array, toward: Vector3) -
 		out.append(cands[bi][1])
 		cands.remove_at(bi)
 	return out
+
+
+## The building under the cursor: the nearest one whose walls or roof the ray
+## hits closer than `max_d`. {"b", "p": hit point, "n": face normal} or null.
+static func ray_hit(from: Vector3, dir: Vector3, max_d: float):
+	var best = null
+	for b in W.map.buildings:
+		var h: float = float(b["floors"]) * float(b["floor_h"]) + 0.5
+		var basis := Basis(Vector3.UP, float(b["rot"]))
+		var c: Vector3 = b["center"] + Vector3(0, h * 0.5, 0)
+		var o: Vector3 = basis.inverse() * (from - c)
+		var d: Vector3 = basis.inverse() * dir
+		var half := Vector3(b["size"].x * 0.5, h * 0.5, b["size"].y * 0.5)
+		var t0 := 0.0
+		var t1 := max_d
+		var axis := -1
+		for k in 3:
+			if absf(d[k]) < 0.00001:
+				if absf(o[k]) > half[k]:
+					t1 = -1.0
+				continue
+			var a: float = (-half[k] - o[k]) / d[k]
+			var e: float = (half[k] - o[k]) / d[k]
+			if minf(a, e) > t0:
+				t0 = minf(a, e)
+				axis = k
+			t1 = minf(t1, maxf(a, e))
+		if axis < 0 or t0 > t1 or t0 >= max_d:
+			continue
+		max_d = t0
+		var n := Vector3.ZERO
+		n[axis] = -signf(d[axis])
+		best = {"b": b, "p": from + dir * t0, "n": basis * n}
+	return best
 
 
 ## Enemy garrison placed on a slot inside a building: take the nearest free
