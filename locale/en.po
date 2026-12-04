@@ -483,95 +483,95 @@ msgstr "Enemy vehicle spotted: %s!"
 msgid "Виявлено ворожу техніку: %s"
 msgstr "Enemy vehicle spotted: %s"
 
-#: scripts/control/command_controller.gd:240
+#: scripts/control/command_controller.gd:280
 msgid "Ціль позначено: %s"
 msgstr "Target marked: %s"
 
-#: scripts/control/command_controller.gd:371
+#: scripts/control/command_controller.gd:411
 msgid "станція РЕБ"
 msgstr "jammer"
 
-#: scripts/control/command_controller.gd:374
+#: scripts/control/command_controller.gd:414
 msgid "ціль"
 msgstr "target"
 
-#: scripts/control/command_controller.gd:536
+#: scripts/control/command_controller.gd:586
 msgid "%s знерухомлена — рух неможливий"
 msgstr "%s is immobilised — it cannot move"
 
-#: scripts/control/command_controller.gd:636
+#: scripts/control/command_controller.gd:686
 msgid "Виберіть відділення (і, за бажання, машину), за якою йти."
 msgstr "Select a squad (and a vehicle to follow, if you like)."
 
-#: scripts/control/command_controller.gd:707
+#: scripts/control/command_controller.gd:757
 msgid "Наказ на відхід до району збору."
 msgstr "Order: fall back to the assembly area."
 
-#: scripts/control/command_controller.gd:727
+#: scripts/control/command_controller.gd:777
 msgid "%s: посадка в %s"
 msgstr "%s: mounting %s"
 
-#: scripts/control/command_controller.gd:729
+#: scripts/control/command_controller.gd:779
 msgid "%s: немає транспорту"
 msgstr "%s: no transport"
 
-#: scripts/control/command_controller.gd:739
+#: scripts/control/command_controller.gd:789
 msgid "поставлено димову завісу!"
 msgstr "smoke screen laid!"
 
-#: scripts/control/command_controller.gd:741
+#: scripts/control/command_controller.gd:791
 msgid "%s: димових гранат немає"
 msgstr "%s: out of smoke grenades"
 
-#: scripts/control/command_controller.gd:744
+#: scripts/control/command_controller.gd:794
 msgid "%s: ставимо димову завісу"
 msgstr "%s: laying a smoke screen"
 
-#: scripts/control/command_controller.gd:746
+#: scripts/control/command_controller.gd:796
 msgid "%s: димові гранати відсутні"
 msgstr "%s: no smoke grenades"
 
-#: scripts/control/command_controller.gd:771
+#: scripts/control/command_controller.gd:821
 msgid "Немає поранених для евакуації у вибраних підрозділах"
 msgstr "No wounded to evacuate in the selected units"
 
-#: scripts/control/command_controller.gd:792
+#: scripts/control/command_controller.gd:842
 msgid "Немає нашої машини з боєкомплектом поблизу"
 msgstr "No vehicle of ours with an ammo stock nearby"
 
-#: scripts/control/command_controller.gd:804
+#: scripts/control/command_controller.gd:854
 msgid "Засіб недоступний (вичерпано або не залучено)"
 msgstr "Not available (used up or not taken)"
 
-#: scripts/control/command_controller.gd:819
+#: scripts/control/command_controller.gd:869
 msgid "Мінометний розрахунок: заявку прийнято, перша міна ~%d с. Розкид великий!"
 msgstr "Mortar crew: request received, first round in ~%d s. Wide spread!"
 
-#: scripts/control/command_controller.gd:821
+#: scripts/control/command_controller.gd:871
 msgid "Мінометний наліт"
 msgstr "Mortar strike"
 
-#: scripts/control/command_controller.gd:828
+#: scripts/control/command_controller.gd:878
 msgid "Димова завіса: заявку прийнято"
 msgstr "Smoke screen: request received"
 
-#: scripts/control/command_controller.gd:830
+#: scripts/control/command_controller.gd:880
 msgid "Димова завіса"
 msgstr "Smoke screen"
 
-#: scripts/control/command_controller.gd:841
+#: scripts/control/command_controller.gd:891
 msgid "FPV-удар"
 msgstr "FPV strike"
 
-#: scripts/control/command_controller.gd:851
+#: scripts/control/command_controller.gd:901
 msgid "ПАУЗА — можна віддавати накази"
 msgstr "PAUSE — you can give orders"
 
-#: scripts/control/command_controller.gd:851
+#: scripts/control/command_controller.gd:901
 msgid "Продовження"
 msgstr "Resume"
 
-#: scripts/control/command_controller.gd:856
+#: scripts/control/command_controller.gd:906
 msgid "Швидкість x%d"
 msgstr "Speed x%d"
 
@@ -1511,19 +1511,19 @@ msgstr "%s destroyed!"
 msgid "Склад БК вибухнув"
 msgstr "The ammo depot blew up"
 
-#: scripts/map/map_manager.gd:786
+#: scripts/map/map_manager.gd:787
 msgid "стіна"
 msgstr "wall"
 
-#: scripts/map/map_manager.gd:1174
+#: scripts/map/map_manager.gd:1175
 msgid "тюк сіна"
 msgstr "hay bale"
 
-#: scripts/map/map_manager.gd:1185
+#: scripts/map/map_manager.gd:1186
 msgid "мішки з піском"
 msgstr "sandbags"
 
-#: scripts/map/map_manager.gd:1224
+#: scripts/map/map_manager.gd:1225
 msgid "перекриття бліндажа"
 msgstr "dugout roof"
 
@@ -2872,8 +2872,8 @@ msgid "[color=#%s]Зв'язок[/color]    R — радіожурнал (доп�
 msgstr "[color=#%s]Radio[/color]      R — radio log (reports arrive with a delay; under jamming — in fragments)\n"
 
 #: scripts/ui/hud.gd:224
-msgid "[color=#%s]Позначки[/color]   синя зона — що бачить вибраний; ⊘ — чому не стріляє; стрілка — звідки б'ють (жовта «?» — лише напрям)\n"
-msgstr "[color=#%s]Markers[/color]    blue zone — what the selected unit sees; ⊘ — why he is not firing; arrow — where the fire comes from (amber «?» — direction only)\n"
+msgid "[color=#%s]Позначки[/color]   ⊘ — чому не стріляє; стрілка — звідки б'ють (жовта «?» — лише напрям)\n"
+msgstr "[color=#%s]Markers[/color]    ⊘ — why he is not firing; arrow — where the fire comes from (amber «?» — direction only)\n"
 
 #: scripts/ui/hud.gd:225
 msgid "[color=#%s]Час[/color]        Space — тактична пауза, [ / ] — швидкість"
@@ -3660,8 +3660,8 @@ msgid "  • зачищати окоп\n"
 msgstr "  • clear a trench\n"
 
 #: scripts/ui/main_menu.gd:362
-msgid "  • бачити зону огляду, причину «не стріляє» й напрям обстрілу\n"
-msgstr "  • read the vision zone, why a soldier is not firing and where the fire comes from\n"
+msgid "  • бачити причину «не стріляє» й напрям обстрілу\n"
+msgstr "  • read why a soldier is not firing and where the fire comes from\n"
 
 #: scripts/ui/main_menu.gd:363
 msgid "  • поповнювати набої від машини\n\n"
@@ -3811,79 +3811,79 @@ msgstr "tactical pause, game speed"
 msgid "довідка в бою / радіожурнал"
 msgstr "help in battle / radio log"
 
-#: scripts/ui/markers.gd:55
+#: scripts/ui/markers.gd:54
 msgid "ОБ'ЄКТ: ОПОРНИЙ ПУНКТ"
 msgstr "OBJECTIVE: STRONGPOINT"
 
-#: scripts/ui/markers.gd:74
+#: scripts/ui/markers.gd:73
 msgid " [ДЕСАНТ]"
 msgstr " [TROOPS]"
 
-#: scripts/ui/markers.gd:78
+#: scripts/ui/markers.gd:77
 msgid "ДОПОМОГА!"
 msgstr "HELP!"
 
-#: scripts/ui/markers.gd:102
+#: scripts/ui/markers.gd:101
 msgid "ВИНОСЯТЬ"
 msgstr "CARRIED OUT"
 
-#: scripts/ui/markers.gd:143
+#: scripts/ui/markers.gd:142
 msgid "ЦІЛЬ"
 msgstr "TARGET"
 
-#: scripts/ui/markers.gd:216
+#: scripts/ui/markers.gd:215
 msgid "ТМ"
 msgstr "AT"
 
-#: scripts/ui/markers.gd:225
+#: scripts/ui/markers.gd:224
 msgid "ПОЛОНЕНИЙ"
 msgstr "PRISONER"
 
-#: scripts/ui/markers.gd:236
+#: scripts/ui/markers.gd:235
 msgid "РОЗВІДДРОН"
 msgstr "RECON UAV"
 
-#: scripts/ui/markers.gd:246
+#: scripts/ui/markers.gd:245
 msgid "FPV %dс"
 msgstr "FPV %ds"
 
-#: scripts/ui/markers.gd:279
+#: scripts/ui/markers.gd:278
 msgid "FPV — ЛКМ ПО ЦІЛІ"
 msgstr "FPV — LMB ON THE TARGET"
 
-#: scripts/ui/markers.gd:311
+#: scripts/ui/markers.gd:310
 msgid "%d с"
 msgstr "%d s"
 
-#: scripts/ui/markers.gd:311
+#: scripts/ui/markers.gd:310
 msgid "%d хв"
 msgstr "%d min"
 
-#: scripts/ui/markers.gd:322
+#: scripts/ui/markers.gd:321
 msgid "%s тому"
 msgstr "%s ago"
 
-#: scripts/ui/markers.gd:331
+#: scripts/ui/markers.gd:330
 msgid "уражено"
 msgstr "hit"
 
-#: scripts/ui/markers.gd:534
+#: scripts/ui/markers.gd:456
 msgid "ПОДАВЛЕННЯ"
 msgstr "SUPPRESS"
 
-#: scripts/ui/markers.gd:537
+#: scripts/ui/markers.gd:459
 msgid " — рубіж"
 msgstr " — line"
 
-#: scripts/ui/markers.gd:539
+#: scripts/ui/markers.gd:461
 msgid " — зайняти будівлю"
 msgstr " — occupy the building"
 
-#: scripts/ui/markers.gd:541
+#: scripts/ui/markers.gd:463
 msgid "ЗАЧИСТКА БУДІВЛІ"
 msgstr "CLEAR THE BUILDING"
 
-#: scripts/ui/markers.gd:542
+#: scripts/ui/markers.gd:464
 msgid "  (ПКМ)"
 msgstr "  (RMB)"
 
@@ -4404,86 +4404,82 @@ msgid "Показувати, куди піде підрозділ і де ста
 msgstr "Show where a unit will go and where each soldier will stand"
 
 #: scripts/ui/settings_panel.gd:26
-msgid "Показувати, що бачить вибраний підрозділ"
-msgstr "Show what the selected unit sees"
-
-#: scripts/ui/settings_panel.gd:28
 msgid "Швидкість камери"
 msgstr "Camera speed"
 
-#: scripts/ui/settings_panel.gd:29
+#: scripts/ui/settings_panel.gd:27
 msgid "Швидкість повороту (Q / E)"
 msgstr "Turn speed (Q / E)"
 
-#: scripts/ui/settings_panel.gd:30
+#: scripts/ui/settings_panel.gd:28
 msgid "Прокрутка камери біля країв екрана"
 msgstr "Scroll the camera at the screen edges"
 
-#: scripts/ui/settings_panel.gd:33
+#: scripts/ui/settings_panel.gd:31
 msgid "КЛАВІШІ (клацніть і натисніть нову; Esc — скасувати)"
 msgstr "KEYS (click, then press a new key; Esc — cancel)"
 
-#: scripts/ui/settings_panel.gd:46
+#: scripts/ui/settings_panel.gd:44
 msgid "Типові клавіші"
 msgstr "Default keys"
 
-#: scripts/ui/settings_panel.gd:50
+#: scripts/ui/settings_panel.gd:48
 msgid "Камера: WASD / стрілки — політ, Q / E — поворот, PgUp / PgDn — висота, колесо — зум, СКМ — нахил."
 msgstr "Camera: WASD / arrows — fly, Q / E — turn, PgUp / PgDn — altitude, wheel — zoom, MMB — tilt."
 
-#: scripts/ui/settings_panel.gd:51
+#: scripts/ui/settings_panel.gd:49
 msgid "ГРАФІКА"
 msgstr "GRAPHICS"
 
-#: scripts/ui/settings_panel.gd:72
+#: scripts/ui/settings_panel.gd:70
 msgid "Повноекранний режим"
 msgstr "Fullscreen"
 
-#: scripts/ui/settings_panel.gd:75
+#: scripts/ui/settings_panel.gd:73
 msgid "Ефект відео з дрона (шум, віньєтка)"
 msgstr "Drone video effect (noise, vignette)"
 
-#: scripts/ui/settings_panel.gd:78
+#: scripts/ui/settings_panel.gd:76
 msgid "Масштаб інтерфейсу"
 msgstr "Interface scale"
 
-#: scripts/ui/settings_panel.gd:81
+#: scripts/ui/settings_panel.gd:79
 msgid "ЗВУК"
 msgstr "SOUND"
 
-#: scripts/ui/settings_panel.gd:82
+#: scripts/ui/settings_panel.gd:80
 msgid "Загальна гучність"
 msgstr "Master volume"
 
-#: scripts/ui/settings_panel.gd:83
+#: scripts/ui/settings_panel.gd:81
 msgid "Бойові звуки"
 msgstr "Combat sounds"
 
-#: scripts/ui/settings_panel.gd:84
+#: scripts/ui/settings_panel.gd:82
 msgid "Оточення і техніка"
 msgstr "Ambience and vehicles"
 
-#: scripts/ui/settings_panel.gd:85
+#: scripts/ui/settings_panel.gd:83
 msgid "Інтерфейс і радіо"
 msgstr "Interface and radio"
 
-#: scripts/ui/settings_panel.gd:86
+#: scripts/ui/settings_panel.gd:84
 msgid "ПІДКАЗКИ"
 msgstr "HINTS"
 
-#: scripts/ui/settings_panel.gd:87
+#: scripts/ui/settings_panel.gd:85
 msgid "Підказки навчання"
 msgstr "Training hints"
 
-#: scripts/ui/settings_panel.gd:88
+#: scripts/ui/settings_panel.gd:86
 msgid "Показати всі підказки знову"
 msgstr "Show all hints again"
 
-#: scripts/ui/settings_panel.gd:121
+#: scripts/ui/settings_panel.gd:119
 msgid "натисніть…"
 msgstr "press a key…"
 
-#: scripts/ui/settings_panel.gd:136
+#: scripts/ui/settings_panel.gd:134
 msgid "зайнято камерою"
 msgstr "used by the camera"
 
@@ -4556,158 +4552,150 @@ msgid "Очікую: вибране відділення В-1"
 msgstr "Waiting: squad S-1 selected"
 
 #: scripts/ui/training.gd:140
-msgid "ЩО БАЧИТЬ ВІДДІЛЕННЯ"
-msgstr "WHAT THE SQUAD SEES"
-
-#: scripts/ui/training.gd:141
-msgid "Синя зона на землі навколо вибраного відділення — те, що бійці бачать зі своєї позиції. Посадки, будинки, пагорби й окопи закривають огляд: за ними противника не видно, і він не бачить вас.\nОбираючи місце для відділення, дивіться, чи видно звідти, куди треба стріляти. Зону можна вимкнути в налаштуваннях."
-msgstr "The blue zone on the ground around the selected squad is what its soldiers see from where they are. Tree lines, houses, hills and trenches block the view: the enemy behind them is not seen, and he does not see you.\nWhen you choose a place for the squad, check whether it sees where it has to shoot. The zone can be switched off in the settings."
-
-#: scripts/ui/training.gd:143
 msgid "НАКАЗ НА РУХ"
 msgstr "MOVE ORDER"
 
-#: scripts/ui/training.gd:144
+#: scripts/ui/training.gd:141
 msgid "Режим «1 РУХ» уже ввімкнено. Клацніть ПРАВОЮ кнопкою по руїнах, позначених жовтим маркером «А», — відділення піде туди й займе укриття."
 msgstr "The «1 MOVE» mode is already on. RIGHT-click the ruins marked with the yellow «A» marker — the squad will go there and take cover."
 
-#: scripts/ui/training.gd:145
+#: scripts/ui/training.gd:142
 msgid "А — РУЇНИ"
 msgstr "A — RUINS"
 
-#: scripts/ui/training.gd:148
+#: scripts/ui/training.gd:145
 msgid "Очікую: наказ на рух до точки А"
 msgstr "Waiting: move order to point A"
 
-#: scripts/ui/training.gd:149
+#: scripts/ui/training.gd:146
 msgid "ТАКТИЧНА ПАУЗА"
 msgstr "TACTICAL PAUSE"
 
-#: scripts/ui/training.gd:150
+#: scripts/ui/training.gd:147
 msgid "Пробіл — тактична пауза. На паузі можна спокійно оглянути поле бою й віддати накази, час стоїть.\nПоставте гру на паузу, а потім зніміть її."
 msgstr "Space — tactical pause. While paused you can calmly look over the battlefield and give orders, time stands still.\nPause the game, then resume it."
 
-#: scripts/ui/training.gd:154
+#: scripts/ui/training.gd:151
 msgid "Очікую: пауза → продовжити"
 msgstr "Waiting: pause → resume"
 
-#: scripts/ui/training.gd:155
+#: scripts/ui/training.gd:152
 msgid "ВИХІД НА РУБІЖ"
 msgstr "MOVING UP"
 
-#: scripts/ui/training.gd:156
+#: scripts/ui/training.gd:153
 msgid "Поки відділення рухається, час можна прискорити кнопкою «x1 / x2». Дочекайтеся, поки бійці зайдуть у руїни."
 msgstr "While the squad is moving you can speed up time with the «x1 / x2» button. Wait until the soldiers get into the ruins."
 
-#: scripts/ui/training.gd:160
+#: scripts/ui/training.gd:157
 msgid "Очікую: відділення в точці А"
 msgstr "Waiting: squad at point A"
 
-#: scripts/ui/training.gd:162
+#: scripts/ui/training.gd:159
 msgid "Попереду, приблизно за 80 м на північ, має бути пост противника. Пролетіть дроном уперед і роздивіться поле в зум. Противник замаскований — поки він не стріляє, його важко помітити.\nВиявлений противник позначається червоним ромбом."
 msgstr "About 80 m ahead to the north there should be an enemy post. Fly the drone forward and study the field with the zoom. The enemy is camouflaged — until he fires he is hard to spot.\nA spotted enemy is marked with a red diamond."
 
-#: scripts/ui/training.gd:164
+#: scripts/ui/training.gd:161
 msgid "Очікую: противника виявлено"
 msgstr "Waiting: enemy spotted"
 
-#: scripts/ui/training.gd:165
+#: scripts/ui/training.gd:162
 msgid "ПОЗНАЧИТИ ЦІЛЬ"
 msgstr "MARK THE TARGET"
 
-#: scripts/ui/training.gd:166
+#: scripts/ui/training.gd:163
 msgid "Клацніть ПРАВОЮ кнопкою по червоному ромбу — ціль буде позначено. Бійці й техніка обстрілюють позначені цілі в першу чергу, а FPV-дрон б'є саме по них."
 msgstr "RIGHT-click the red diamond — the target will be marked. Soldiers and vehicles fire at marked targets first, and the FPV drone strikes exactly them."
 
-#: scripts/ui/training.gd:168
+#: scripts/ui/training.gd:165
 msgid "Очікую: ціль позначено (ПКМ)"
 msgstr "Waiting: target marked (RMB)"
 
-#: scripts/ui/training.gd:169
+#: scripts/ui/training.gd:166
 msgid "ЧОМУ НЕ СТРІЛЯЄ"
 msgstr "WHY HE IS NOT FIRING"
 
-#: scripts/ui/training.gd:170
+#: scripts/ui/training.gd:167
 msgid "Список бійців зліва внизу: «·240» — скільки набоїв лишилося, «⊘ не бачить» — чому боєць мовчить (немає видимості, перезаряджає, притиснутий, береже набої).\nБіля вибраних бійців під обстрілом — стрілка, звідки б'ють: червона — стрільця видно, жовта з «?» — відомий лише напрям."
 msgstr "The soldier list at the bottom left: «·240» — rounds left, «⊘ no sight» — why the soldier is silent (no line of sight, reloading, pinned, saving ammo).\nNext to selected soldiers under fire — an arrow showing where the fire comes from: red — the shooter is seen, amber with «?» — only the direction is known."
 
-#: scripts/ui/training.gd:174
+#: scripts/ui/training.gd:171
 msgid "Натисніть Z (або кнопку «МІНОМЕТ» внизу), потім клацніть лівою кнопкою по посту. Міни летять ~12 с і лягають з розкидом — не викликайте вогонь ближче 40 м до своїх."
 msgstr "Press Z (or the «MORTAR» button below), then left-click the post. The rounds take ~12 s and land with a spread — do not call fire closer than 40 m to your own men."
 
-#: scripts/ui/training.gd:177
+#: scripts/ui/training.gd:174
 msgid "Очікую: виклик міномета"
 msgstr "Waiting: mortar called"
 
-#: scripts/ui/training.gd:179
+#: scripts/ui/training.gd:176
 msgid "Виберіть В-1, увімкніть «2 ШТУРМ» і клацніть ПРАВОЮ кнопкою по посту. Відділення піде перебіжками: одна група прикриває вогнем, друга біжить. Перед відкритим полем можна поставити дим — «6 ДИМ» або C."
 msgstr "Select S-1, switch on «2 ASSAULT» and RIGHT-click the post. The squad will advance in bounds: one group covers with fire, the other runs. You can lay smoke before the open field — «6 SMOKE» or C."
 
-#: scripts/ui/training.gd:183
+#: scripts/ui/training.gd:180
 msgid "Очікую: пост знищено або взято"
 msgstr "Waiting: the post destroyed or taken"
 
-#: scripts/ui/training.gd:184
+#: scripts/ui/training.gd:181
 msgid "ПОРАНЕНИЙ"
 msgstr "WOUNDED"
 
-#: scripts/ui/training.gd:185
+#: scripts/ui/training.gd:182
 msgid "Снайпер! Один із бійців важко поранений (помаранчевий хрест і таймер). Якщо він лежить на виду в противника, двоє товаришів самі відтягнуть його в укриття; медик надасть першу допомогу, але врятує лише евакуація.\nКлацніть по пораненому, потім натисніть 7 або «ЕВАКУАЦІЯ»."
 msgstr "Sniper! One of the soldiers is seriously wounded (orange cross and a timer). If he lies in the enemy's view, two comrades drag him to cover on their own; the medic gives first aid, but only evacuation will save him.\nClick the wounded soldier, then press 7 or «EVAC»."
 
-#: scripts/ui/training.gd:189
+#: scripts/ui/training.gd:186
 msgid "Очікую: евакуацію викликано"
 msgstr "Waiting: evacuation called"
 
-#: scripts/ui/training.gd:190
+#: scripts/ui/training.gd:187
 msgid "ЗАЧИСТКА ОКОПУ"
 msgstr "CLEARING A TRENCH"
 
-#: scripts/ui/training.gd:191
+#: scripts/ui/training.gd:188
 msgid "Біля північної посадки — короткий окоп з двома бійцями противника. Виберіть В-1, увімкніть «8 ЗАЧИСТКА» і клацніть ПРАВОЮ кнопкою по окопу. Бійці зайдуть у траншею колоною і за кожен ріг спершу кинуть гранату."
 msgstr "By the northern tree line — a short trench with two enemy soldiers. Select S-1, switch on «8 CLEAR» and RIGHT-click the trench. The soldiers will enter the trench in a file and throw a grenade round every corner first."
 
-#: scripts/ui/training.gd:195
+#: scripts/ui/training.gd:192
 msgid "Очікую: окоп зачищено"
 msgstr "Waiting: trench cleared"
 
-#: scripts/ui/training.gd:197
+#: scripts/ui/training.gd:194
 msgid "Бій з'їв набої: у списку бійців «·» стало менше, а з одним запасним магазином боєць береже набої й стріляє короткими чергами. До вас під'їхала M113 із запасом.\nВиберіть В-1 і натисніть 9 або «НАБОЇ» — відділення піде до машини й поповниться. Якщо відділення стоїть на «Тримати» поруч із БМП чи M113, бійці ходять по набої самі."
 msgstr "The fight has eaten the ammunition: the «·» numbers in the soldier list went down, and with one spare magazine left a soldier saves ammo and fires short bursts. An M113 with a stock has driven up.\nSelect S-1 and press 9 or «AMMO» — the squad walks to the vehicle and refills. A squad holding next to a BMP or M113 fetches ammunition on its own."
 
-#: scripts/ui/training.gd:201
+#: scripts/ui/training.gd:198
 msgid "Очікую: набої поповнено"
 msgstr "Waiting: ammunition refilled"
 
-#: scripts/ui/training.gd:202
+#: scripts/ui/training.gd:199
 msgid "НАВЧАННЯ ЗАВЕРШЕНО"
 msgstr "TRAINING COMPLETE"
 
-#: scripts/ui/training.gd:203
+#: scripts/ui/training.gd:200
 msgid "Ви вмієте все головне. Ще кілька порад:\n• Ctrl+клік або подвійний клік — окремий боєць; рамка мишею — кілька.\n• F — дрон супроводжує вибраних, H — загальний огляд, F1 — усі клавіші.\n• У бою бережіть людей: у кампанії загиблі вибувають назавжди, а поранені пропускають наступний бій.\nДругий крок навчання — «Сіра зона»: розвідка дроном під РЕБ противника (меню «Навчання»)."
 msgstr "You know the essentials. A few more tips:\n• Ctrl+click or double click — a single soldier; drag a box — several.\n• F — the drone follows the selection, H — overview, F1 — all keys.\n• Look after your men: in the campaign the killed are gone for good, and the wounded miss the next battle.\nTraining step 2 is «Grey Zone»: drone reconnaissance under enemy EW (the «Training» menu)."
 
-#: scripts/ui/training.gd:228
+#: scripts/ui/training.gd:225
 msgid "M113 «22» з боєкомплектом підходить до В-1."
 msgstr "M113 «22» with an ammunition stock is coming up to S-1."
 
-#: scripts/ui/training.gd:256
+#: scripts/ui/training.gd:254
 msgid "снайпер"
 msgstr "sniper"
 
-#: scripts/ui/training.gd:257
+#: scripts/ui/training.gd:255
 msgid "Снайпер! %s важко поранений."
 msgstr "Sniper! %s is seriously wounded."
 
-#: scripts/ui/training.gd:272
+#: scripts/ui/training.gd:270
 msgid "НАВЧАННЯ • КРОК %d / %d"
 msgstr "TRAINING • STEP %d / %d"
 
-#: scripts/ui/training.gd:280
+#: scripts/ui/training.gd:278
 msgid "ЗАВЕРШИТИ НАВЧАННЯ"
 msgstr "END THE TRAINING"
 
-#: scripts/ui/training.gd:327
+#: scripts/ui/training.gd:325
 msgid "✓ Виконано"
 msgstr "✓ Done"
 
@@ -4800,82 +4788,74 @@ msgid "Оточений противник зі зламаною мораллю 
 msgstr "A surrounded enemy with broken morale surrenders. A soldier escorts him to the rear —\nthis raises the operation score."
 
 #: scripts/ui/tutorial.gd:20
-msgid "ЗОНА ОГЛЯДУ"
-msgstr "VISION ZONE"
-
-#: scripts/ui/tutorial.gd:20
-msgid "Синя зона на землі — те, що вибраний підрозділ бачить зі своєї позиції. Посадки, будинки, пагорби\nй окопи закривають огляд. Вимикається в налаштуваннях."
-msgstr "The blue zone on the ground is what the selected unit sees from where it is. Tree lines, houses, hills\nand trenches block the view. It can be switched off in the settings."
-
-#: scripts/ui/tutorial.gd:21
 msgid "«⊘ не бачить», «⊘ перезаряд.» — причина, чому боєць мовчить; «·240» — набої. Стрілка біля бійця —\nзвідки б'ють: червона — стрільця видно, жовта з «?» — відомий лише напрям."
 msgstr "«⊘ no sight», «⊘ reloading» — why a soldier is silent; «·240» — his rounds. The arrow next to a soldier —\nwhere the fire comes from: red — the shooter is seen, amber with «?» — only the direction is known."
 
-#: scripts/ui/tutorial.gd:22
+#: scripts/ui/tutorial.gd:21
 msgid "НАБОЇ ЗАКІНЧУЮТЬСЯ"
 msgstr "RUNNING OUT OF AMMO"
 
-#: scripts/ui/tutorial.gd:22
+#: scripts/ui/tutorial.gd:21
 msgid "З одним запасним магазином боєць береже набої. 9 — «НАБОЇ»: відділення йде до найближчої\nБМП / M113 по боєкомплект; на «Тримати» поруч із машиною бійці поповнюються самі."
 msgstr "With one spare magazine left a soldier saves ammunition. 9 — «AMMO»: the squad walks to the nearest\nBMP / M113 for ammunition; holding next to a vehicle, the soldiers refill on their own."
 
-#: scripts/ui/tutorial.gd:23
+#: scripts/ui/tutorial.gd:22
 msgid "ВІДТЯГУЮТЬ ПОРАНЕНОГО"
 msgstr "DRAGGING A CASUALTY"
 
-#: scripts/ui/tutorial.gd:23
+#: scripts/ui/tutorial.gd:22
 msgid "Поранений лежав на виду в противника — двоє бійців тягнуть його в найближче укриття,\nпотім перша допомога. Поки тягнуть, вони не стріляють."
 msgstr "The wounded man lay in the enemy's view — two soldiers drag him to the nearest cover,\nthen first aid. While dragging they do not fire."
 
-#: scripts/ui/tutorial.gd:24
+#: scripts/ui/tutorial.gd:23
 msgid "УТРИМАННЯ ПОЗИЦІЇ"
 msgstr "HOLDING THE POSITION"
 
-#: scripts/ui/tutorial.gd:24
+#: scripts/ui/tutorial.gd:23
 msgid "Позицію взято, але противник контратакуватиме. Таймер угорі: утримайте зону до кінця.\nЗаймайте будинки й окоп з боку противника, поповніть набої, поки тихо. Без наших у зоні таймер стоїть."
 msgstr "The position is taken, but the enemy will counterattack. The timer at the top: hold the zone to the end.\nTake the houses and the trench facing the enemy, refill ammo while it is quiet. With none of ours in the zone the timer stops."
 
-#: scripts/ui/tutorial.gd:25
+#: scripts/ui/tutorial.gd:24
 msgid "СКЛАД БОЄПРИПАСІВ"
 msgstr "AMMUNITION DEPOT"
 
-#: scripts/ui/tutorial.gd:25
+#: scripts/ui/tutorial.gd:24
 msgid "Ціль рейду. Склад горить від FPV, ПТРК, РПГ чи близьких мін і вибухає — не стійте поруч.\nКоли довкола немає противника, бійці можуть підійти й підірвати його зарядом."
 msgstr "The raid target. The depot goes up from an FPV, an ATGM, RPG rounds or close mortar hits and explodes — keep clear.\nWith no enemy around it, soldiers can walk up and blow it with a charge."
 
-#: scripts/ui/tutorial.gd:26
+#: scripts/ui/tutorial.gd:25
 msgid "ПІДРИВ"
 msgstr "DEMOLITION"
 
-#: scripts/ui/tutorial.gd:26
+#: scripts/ui/tutorial.gd:25
 msgid "Боєць закладає заряд. Вибух — через 20 с, відділення відходить саме. Так само можна\nпідірвати станцію РЕБ, біля якої FPV часто втрачає зв'язок."
 msgstr "A soldier is planting a charge. It goes off in 20 s; the squad falls back on its own. An EW station,\nnext to which FPV drones often lose their link, can be blown up the same way."
 
-#: scripts/ui/tutorial.gd:27
+#: scripts/ui/tutorial.gd:26
 msgid "РОЗВІДКА ПОЗИЦІЙ"
 msgstr "CONFIRMING POSITIONS"
 
-#: scripts/ui/tutorial.gd:27
+#: scripts/ui/tutorial.gd:26
 msgid "Знайдіть і підтвердіть дроном усі позиції (лічильник угорі). Підтверджує лише чиста картинка:\nтримайтеся високо й далеко, наближайте зумом. Дрон один — у зоні РЕБ не висіть."
 msgstr "Find and confirm every position with the drone (the counter at the top). Only a clean picture confirms:\nstay high and far, close in with the zoom. You have one drone — do not loiter in the EW zone."
 
-#: scripts/ui/tutorial.gd:56
+#: scripts/ui/tutorial.gd:55
 msgid "Вимкнути підказки"
 msgstr "Turn off hints"
 
-#: scripts/ui/tutorial.gd:57
+#: scripts/ui/tutorial.gd:56
 msgid "Зрозуміло"
 msgstr "Got it"
 
-#: scripts/ui/tutorial.gd:175
+#: scripts/ui/tutorial.gd:171
 msgid "ПІДКАЗКА • "
 msgstr "HINT • "
 
-#: scripts/ui/ui_manager.gd:226
+#: scripts/ui/ui_manager.gd:232
 msgid "ПОЧАТИ НАВЧАННЯ  ▸"
 msgstr "START TRAINING  ▸"
 
-#: scripts/ui/ui_manager.gd:291
+#: scripts/ui/ui_manager.gd:297
 msgid "ЗАВАНТАЖЕННЯ МІСЦЕВОСТІ…"
 msgstr "LOADING THE TERRAIN…"
 
@@ -4891,167 +4871,167 @@ msgstr "out of range"
 msgid "надано першу допомогу (%s)"
 msgstr "first aid given (%s)"
 
-#: scripts/units/squad.gd:82
+#: scripts/units/squad.gd:83
 msgid "%s прийняв командування."
 msgstr "%s has taken command."
 
-#: scripts/units/squad.gd:137
+#: scripts/units/squad.gd:138
 msgid "противник далі по траншеї — продовжуємо зачистку."
 msgstr "enemy further along the trench — continuing to clear."
 
-#: scripts/units/squad.gd:145
+#: scripts/units/squad.gd:146
 msgid "ділянку окопу зачищено, закріплюємось."
 msgstr "trench section cleared, digging in."
 
-#: scripts/units/squad.gd:147
+#: scripts/units/squad.gd:148
 msgid "%s: ділянку окопу зачищено"
 msgstr "%s: trench section cleared"
 
-#: scripts/units/squad.gd:194
+#: scripts/units/squad.gd:195
 msgid "%s закладає заряд на склад боєприпасів."
 msgstr "%s is planting a charge on the ammo depot."
 
-#: scripts/units/squad.gd:194
+#: scripts/units/squad.gd:195
 msgid "%s закладає заряд на станцію РЕБ."
 msgstr "%s is planting a charge on the EW station."
 
-#: scripts/units/squad.gd:204
+#: scripts/units/squad.gd:205
 msgid "заряд закладено — відходимо! Вибух через %d с."
 msgstr "charge set — fall back! It goes off in %d s."
 
-#: scripts/units/squad.gd:259
+#: scripts/units/squad.gd:260
 msgid "поповнити набої не вдалося."
 msgstr "could not refill ammo."
 
-#: scripts/units/squad.gd:281
+#: scripts/units/squad.gd:284
 msgid "поповнюємо набої з %s."
 msgstr "refilling ammo from %s."
 
-#: scripts/units/squad.gd:286
+#: scripts/units/squad.gd:289
 msgid "набої поповнено."
 msgstr "ammo refilled."
 
-#: scripts/units/squad.gd:376
+#: scripts/units/squad.gd:379
 msgid "поповнюємо набої в машині."
 msgstr "refilling ammo aboard."
 
-#: scripts/units/squad.gd:405
+#: scripts/units/squad.gd:408
 msgid "йдемо до %s по набої."
 msgstr "moving to %s for ammo."
 
-#: scripts/units/squad.gd:456
+#: scripts/units/squad.gd:459
 msgid "%s у відкритому — тягнемо в укриття."
 msgstr "%s is in the open — dragging him to cover."
 
-#: scripts/units/squad.gd:669
+#: scripts/units/squad.gd:672
 msgid "%s в укритті."
 msgstr "%s is in cover."
 
-#: scripts/units/squad.gd:731
+#: scripts/units/squad.gd:734
 msgid "контакт! Переходимо до перебіжок."
 msgstr "contact! Switching to bounds."
 
-#: scripts/units/squad.gd:738
+#: scripts/units/squad.gd:741
 msgid "піхота з кулеметом"
 msgstr "infantry with a machine gun"
 
-#: scripts/units/squad.gd:743
+#: scripts/units/squad.gd:746
 msgid "контакт! %s, %s, %s, %d м. Переходимо до перебіжок."
 msgstr "contact! %s, %s, %s, %d m. Switching to bounds."
 
-#: scripts/units/squad.gd:957
+#: scripts/units/squad.gd:1012
 msgid "командира немає — наказ виконаємо, щойно хтось прийме командування."
 msgstr "no leader — we will carry out the order as soon as someone takes command."
 
-#: scripts/units/squad.gd:971
+#: scripts/units/squad.gd:1026
 msgid "рухаємось перебіжками: одна група біжить, друга прикриває."
 msgstr "moving in bounds: one group runs, the other covers."
 
-#: scripts/units/squad.gd:1059
+#: scripts/units/squad.gd:1115
 msgid "рухаємось двома колонами за %s."
 msgstr "moving in two files behind %s."
 
-#: scripts/units/squad.gd:1093
+#: scripts/units/squad.gd:1149
 msgid "ведемо вогонь на подавлення."
 msgstr "laying down suppressive fire."
 
-#: scripts/units/squad.gd:1130
+#: scripts/units/squad.gd:1187
 msgid "займаємо будівлю, %d бійців біля вікон."
 msgstr "occupying the building, %d men at the windows."
 
-#: scripts/units/squad.gd:1189
+#: scripts/units/squad.gd:1246
 msgid "противник з іншого боку — переходимо до інших вікон."
 msgstr "the enemy is on the other side — moving to other windows."
 
-#: scripts/units/squad.gd:1220
+#: scripts/units/squad.gd:1277
 msgid "зачищаємо будівлю, збираємось біля %s."
 msgstr "clearing the building, gathering at the %s."
 
-#: scripts/units/squad.gd:1220
+#: scripts/units/squad.gd:1277
 msgid "пролому"
 msgstr "breach"
 
-#: scripts/units/squad.gd:1220
+#: scripts/units/squad.gd:1277
 msgid "входу"
 msgstr "entrance"
 
-#: scripts/units/squad.gd:1252
+#: scripts/units/squad.gd:1309
 msgid "граната в будівлю!"
 msgstr "grenade into the building!"
 
-#: scripts/units/squad.gd:1272
+#: scripts/units/squad.gd:1329
 msgid "будівлю зачищено."
 msgstr "building cleared."
 
-#: scripts/units/squad.gd:1274
+#: scripts/units/squad.gd:1331
 msgid "%s: будівлю зачищено"
 msgstr "%s: building cleared"
 
-#: scripts/units/squad.gd:1389
+#: scripts/units/squad.gd:1446
 msgid "притиснуті вогнем, перебіжку зупинено"
 msgstr "pinned by fire, bounding stopped"
 
-#: scripts/units/squad.gd:1424
+#: scripts/units/squad.gd:1481
 msgid "втрати понад половину складу — штурм припинено, закріплюємось. Потрібне рішення командира."
 msgstr "losses over half the unit — assault stopped, digging in. Need the commander's decision."
 
-#: scripts/units/squad.gd:1426
+#: scripts/units/squad.gd:1483
 msgid "%s: штурм припинено через втрати"
 msgstr "%s: assault stopped due to losses"
 
-#: scripts/units/squad.gd:1433
+#: scripts/units/squad.gd:1490
 msgid "продовжуємо штурм."
 msgstr "continuing the assault."
 
-#: scripts/units/squad.gd:1446
+#: scripts/units/squad.gd:1503
 msgid "втрати (%d) — зупиняємось, займаємо укриття."
 msgstr "losses (%d) — stopping, taking cover."
 
-#: scripts/units/squad.gd:1474
+#: scripts/units/squad.gd:1531
 msgid "%s: контакт, перебіжки"
 msgstr "%s: contact, bounding"
 
-#: scripts/units/squad.gd:1515
+#: scripts/units/squad.gd:1572
 msgid "противник ще на позиції — продовжуємо."
 msgstr "the enemy is still in the position — carrying on."
 
-#: scripts/units/squad.gd:1526
+#: scripts/units/squad.gd:1583
 msgid "рубіж зайнято."
 msgstr "line taken."
 
-#: scripts/units/squad.gd:1571
+#: scripts/units/squad.gd:1628
 msgid "посадку завершено."
 msgstr "mounted up."
 
-#: scripts/units/squad.gd:1615
+#: scripts/units/squad.gd:1672
 msgid "втрати понад 50%! Боєздатність знижена."
 msgstr "losses over 50%! Combat effectiveness reduced."
 
-#: scripts/units/squad.gd:1623
+#: scripts/units/squad.gd:1680
 msgid "маємо втрати (%d), запитуємо підтримку!"
 msgstr "taking casualties (%d), requesting support!"
 
-#: scripts/units/squad.gd:1625
+#: scripts/units/squad.gd:1682
 msgid "під щільним вогнем, запитуємо підтримку!"
 msgstr "under heavy fire, requesting support!"
 
@@ -5186,6 +5166,34 @@ msgstr "Area 560×560 m under snow. In the south — our forest, then fields to 
 #: maps/village.tscn
 msgid "Район 260×260 м. Хутір на пологому підвищенні: два ряди хат уздовж головної вулиці, подвір'я з парканами й сараями, городи. Перед хутором ~80 м відкритого поля з вирвами. Захід: старий сад і городи — прихований підхід. Схід: неглибока балка до крайніх садиб. Дорога з півдня веде просто на перехрестя."
 msgstr "Area 260×260 m. A farmstead on a gentle rise: two rows of houses along the main street, yards with fences and sheds, gardens. ~80 m of open field with craters in front of the farmstead. West: an old orchard and gardens — a hidden approach. East: a shallow gully to the outermost houses. The road from the south leads straight to the crossroads."
+
+#: obsolete
+msgid "[color=#%s]Позначки[/color]   синя зона — що бачить вибраний; ⊘ — чому не стріляє; стрілка — звідки б'ють (жовта «?» — лише напрям)\n"
+msgstr "[color=#%s]Markers[/color]    blue zone — what the selected unit sees; ⊘ — why he is not firing; arrow — where the fire comes from (amber «?» — direction only)\n"
+
+#: obsolete
+msgid "  • бачити зону огляду, причину «не стріляє» й напрям обстрілу\n"
+msgstr "  • read the vision zone, why a soldier is not firing and where the fire comes from\n"
+
+#: obsolete
+msgid "Показувати, що бачить вибраний підрозділ"
+msgstr "Show what the selected unit sees"
+
+#: obsolete
+msgid "ЩО БАЧИТЬ ВІДДІЛЕННЯ"
+msgstr "WHAT THE SQUAD SEES"
+
+#: obsolete
+msgid "Синя зона на землі навколо вибраного відділення — те, що бійці бачать зі своєї позиції. Посадки, будинки, пагорби й окопи закривають огляд: за ними противника не видно, і він не бачить вас.\nОбираючи місце для відділення, дивіться, чи видно звідти, куди треба стріляти. Зону можна вимкнути в налаштуваннях."
+msgstr "The blue zone on the ground around the selected squad is what its soldiers see from where they are. Tree lines, houses, hills and trenches block the view: the enemy behind them is not seen, and he does not see you.\nWhen you choose a place for the squad, check whether it sees where it has to shoot. The zone can be switched off in the settings."
+
+#: obsolete
+msgid "ЗОНА ОГЛЯДУ"
+msgstr "VISION ZONE"
+
+#: obsolete
+msgid "Синя зона на землі — те, що вибраний підрозділ бачить зі своєї позиції. Посадки, будинки, пагорби\nй окопи закривають огляд. Вимикається в налаштуваннях."
+msgstr "The blue zone on the ground is what the selected unit sees from where it is. Tree lines, houses, hills\nand trenches block the view. It can be switched off in the settings."
 
 #: obsolete
 msgid "відхід, висадка/посадка, дим, евакуація"

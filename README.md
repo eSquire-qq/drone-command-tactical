@@ -13,7 +13,7 @@ Ukrainian and English.
 
 ## What is in the game
 
-- **Six maps.** A training ground, a tree line, an open height, a farmstead,
+- **Seven maps.** A training ground, a short drone-recon mission, a tree line, an open height, a farmstead,
   a pine forest, and a 560 m winter city district. There is also a linear
   campaign where losses, experience and the enemy's response carry over
   between battles.

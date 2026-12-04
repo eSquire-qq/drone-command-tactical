@@ -653,7 +653,7 @@ func _training_bot() -> void:
 	var post := Vector3(13, 0, -34)
 	# by step id, not index: steps get added in the middle
 	match String(tr.steps[tr.idx].get("id", "")):
-		"intro", "vision", "fire_state", "finish":
+		"intro", "fire_state", "finish":
 			tr.info_ok = true
 		"fly":
 			W.cam.teleport_view(Vector3(0, 0, 40), 80.0, 45.0, 0.0)

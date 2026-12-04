@@ -60,6 +60,12 @@ func begin() -> void:
 			var bb := BalanceBot.new()
 			bb.plan = a.substr(10)
 			get_parent().add_child(bb)
+			for a3 in args:
+				if a3.begins_with("--storeshots="):
+					Game.settings["hints"] = false
+					var ss := StoreShots.new()
+					ss.dir = a3.substr(13)
+					get_parent().add_child(ss)
 			if cine:
 				get_parent().add_child(Cinematic.new())
 			return
